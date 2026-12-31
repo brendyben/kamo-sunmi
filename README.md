@@ -22,5 +22,7 @@ ou via le gestionnaire de fichiers Android (sideloading).
 - 9 boissons : Nkoy, Heineken (G/P), Beaufort, Mutzig (G/P), Turbo King, Tembo, Coca, Fanta, Sprite
 - Double impression thermique 58 mm (×2 tickets automatiquement)
 - Nom du serveur au démarrage
+- Boissons modifiables, ajoutables et supprimables (Réglages, code gérant)
+- Stock, ravitaillement par casiers, prix d'achat et bénéfice du mois (Achats, code gérant)
 - Dashboard journée + export CSV
 - 100% hors ligne — localStorage uniquement

@@ -10,6 +10,7 @@
   --primary:#1a3a2e;--accent:#2d6a4f;--gold:#d4a017;
   --bg:#f5f0e8;--surface:#fff;--text:#1a1a1a;--muted:#6b6b6b;
   --border:#ddd;--r:14px;--danger:#c62828;
+  --ok:#2e7d32;--warn:#e65100;--rupture:#b71c1c;
 }
 body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;min-height:100vh;color:var(--text);overflow-x:hidden}
 
@@ -32,6 +33,27 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
 .btn-primary{width:100%;padding:16px;background:var(--primary);color:#fff;border:none;border-radius:var(--r);font-size:1rem;font-weight:700;cursor:pointer;transition:opacity .1s}
 .btn-primary:active{opacity:.85}
 
+/* ── ÉCRAN STOCK ── */
+#screen-stock{display:none;flex-direction:column;min-height:calc(100vh - 54px)}
+.stock-topbar{background:var(--primary);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.stock-topbar .stk-title{font-size:.95rem;font-weight:700}
+.stock-topbar .stk-date{font-size:.72rem;opacity:.7}
+.stock-note{background:#fff8e1;border-left:4px solid var(--gold);padding:10px 16px;font-size:.8rem;color:#5d4037;line-height:1.5}
+.stock-scroll{flex:1;overflow-y:auto;padding:12px 12px 4px}
+.stock-art-row{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.stock-art-emoji{font-size:1.6rem;flex-shrink:0}
+.stock-art-info{flex:1;min-width:0}
+.stock-art-nom{font-size:.88rem;font-weight:700;color:var(--primary)}
+.stock-art-hier{font-size:.72rem;color:var(--muted);margin-top:2px}
+.stock-art-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.stock-liv-lbl{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.stock-inp{width:80px;padding:8px 10px;border:1.5px solid var(--border);border-radius:10px;font-size:1.1rem;font-weight:700;text-align:center;color:var(--primary);background:#fff}
+.stock-inp:focus{border-color:var(--accent);outline:none}
+.stock-tot{font-size:.75rem;font-weight:700;color:var(--ok)}
+.stock-footer{padding:14px 16px;background:var(--surface);border-top:1px solid var(--border);display:flex;gap:10px}
+.btn-stock-ok{flex:1;padding:15px;background:var(--primary);color:#fff;border:none;border-radius:var(--r);font-size:.95rem;font-weight:700;cursor:pointer}
+.btn-stock-skip{padding:15px 20px;background:none;color:var(--muted);border:1.5px solid var(--border);border-radius:var(--r);font-size:.85rem;font-weight:600;cursor:pointer}
+
 /* ── MAIN ── */
 #screen-main{display:none}
 .serveur-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
@@ -40,8 +62,8 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
 .btn-changer{font-size:.75rem;color:var(--accent);background:none;border:1px solid var(--accent);border-radius:99px;padding:4px 12px;cursor:pointer}
 
 /* ── ONGLETS ── */
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:54px;z-index:100}
-.tab-btn{padding:12px 4px;border:none;background:none;font-size:.78rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:54px;z-index:100}
+.tab-btn{padding:12px 2px;border:none;background:none;font-size:.72rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
 .tab-btn.active{color:var(--primary);border-bottom-color:var(--primary)}
 .tab-pane{display:none}
 .tab-pane.active{display:block}
@@ -49,11 +71,19 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
 /* ── GRILLE BOISSONS ── */
 .section-lbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:12px 16px 8px}
 .boissons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 12px 12px}
-.boit-btn{border:none;border-radius:var(--r);padding:14px 8px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:transform .1s;width:100%}
+.boit-btn{border:none;border-radius:var(--r);padding:14px 8px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:transform .1s;width:100%;position:relative;overflow:hidden}
 .boit-btn:active{transform:scale(.92)}
 .boit-emoji{font-size:1.8rem}
 .boit-nom{font-size:.75rem;font-weight:700;text-align:center;line-height:1.2}
 .boit-prix{font-size:.62rem;opacity:.85}
+/* Badge stock sur bouton */
+.stock-badge{position:absolute;top:5px;right:5px;border-radius:99px;padding:2px 6px;font-size:.62rem;font-weight:800;min-width:22px;text-align:center;line-height:1.4}
+.stock-badge.ok{background:rgba(0,0,0,.25);color:#fff}
+.stock-badge.low{background:#fff3e0;color:#e65100}
+.stock-badge.empty{background:#ffebee;color:#b71c1c}
+/* Overlay rupture */
+.rupture-overlay{position:absolute;inset:0;background:rgba(183,28,28,.55);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;pointer-events:none}
+.rupture-label{color:#fff;font-size:.65rem;font-weight:800;letter-spacing:.06em;background:var(--rupture);padding:2px 8px;border-radius:99px}
 
 /* ── PANIER ── */
 .panier-wrap{background:var(--surface);border-top:2px solid var(--primary)}
@@ -89,6 +119,19 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
 .hist-meta{font-size:.72rem;color:var(--muted);margin-top:3px}
 .hist-lines{font-size:.75rem;color:var(--text);margin-top:5px;line-height:1.5}
 .empty-state{text-align:center;padding:30px 16px;color:var(--muted);font-size:.85rem}
+/* Stock dashboard */
+.stock-dash-card{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);overflow:hidden}
+.stock-dash-header{background:var(--primary);color:#fff;padding:10px 14px;font-size:.78rem;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.stock-dash-header span{opacity:.7;font-size:.7rem;font-weight:400}
+.stock-dash-row{display:flex;align-items:center;padding:9px 14px;border-bottom:1px solid var(--border);gap:8px;font-size:.82rem}
+.stock-dash-row:last-child{border-bottom:none}
+.stock-dash-nom{flex:1;font-weight:600}
+.stock-dash-bar-wrap{width:80px;height:6px;background:#eee;border-radius:3px;overflow:hidden}
+.stock-dash-bar{height:100%;border-radius:3px;transition:width .3s}
+.stock-dash-nb{font-weight:700;min-width:28px;text-align:right;font-family:monospace}
+.stock-dash-nb.ok{color:var(--ok)}
+.stock-dash-nb.low{color:var(--warn)}
+.stock-dash-nb.empty{color:var(--rupture)}
 
 /* ── PARAMÈTRES ── */
 .params{padding:16px;display:flex;flex-direction:column;gap:16px}
@@ -103,6 +146,13 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
 .btn-export{padding:14px;background:var(--accent);color:#fff;border:none;border-radius:var(--r);font-size:.9rem;font-weight:700;cursor:pointer;width:100%}
 .btn-reset-day{padding:12px;background:none;color:var(--danger);border:1.5px solid var(--danger);border-radius:var(--r);font-size:.85rem;font-weight:700;cursor:pointer;width:100%}
 .sep{border:none;border-top:1px solid var(--border);margin:4px 0}
+/* PIN params */
+.pin-row{background:var(--surface);border-radius:var(--r);padding:12px 14px;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pin-inp{width:100px;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:1.1rem;font-weight:700;text-align:center;color:var(--primary);letter-spacing:.2em}
+
+/* ── BOUTON RAVITAILLEMENT FLOTTANT ── */
+.btn-ravit{position:fixed;bottom:24px;right:16px;width:52px;height:52px;background:var(--primary);color:#fff;border:none;border-radius:50%;font-size:1.4rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:300;display:none;align-items:center;justify-content:center}
+.btn-ravit.show{display:flex}
 
 /* ── MODAL ── */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:flex-end;justify-content:center}
@@ -121,9 +171,48 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
 .btn-confirmer{width:100%;padding:16px;background:var(--primary);color:#fff;border:none;border-radius:var(--r);font-size:1rem;font-weight:700;cursor:pointer}
 .btn-confirmer:active{opacity:.85}
 
+/* ── MODAL RAVITAILLEMENT ── */
+.pin-display{text-align:center;font-size:2rem;font-weight:800;letter-spacing:.4em;color:var(--primary);margin-bottom:20px;min-height:2.5rem}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.pin-key{padding:16px 8px;border:1.5px solid var(--border);border-radius:var(--r);background:#fff;font-size:1.2rem;font-weight:700;color:var(--primary);cursor:pointer;text-align:center}
+.pin-key:active{background:var(--primary);color:#fff}
+.pin-key.del{color:var(--danger);border-color:var(--danger)}
+.ravit-select{width:100%;padding:14px 12px;border:1.5px solid var(--border);border-radius:var(--r);font-size:.95rem;font-weight:600;color:var(--primary);background:#fff;margin-bottom:12px}
+.ravit-qte-row{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.ravit-qte-row label{font-size:.8rem;font-weight:700;color:var(--muted);flex-shrink:0}
+.ravit-qte-inp{flex:1;padding:12px;border:1.5px solid var(--border);border-radius:var(--r);font-size:1.2rem;font-weight:700;text-align:center;color:var(--primary)}
+.btn-annuler{width:100%;margin-top:10px;padding:12px;background:none;color:var(--muted);border:1.5px solid var(--border);border-radius:var(--r);font-size:.9rem;cursor:pointer}
+
+/* ── ACHATS / BÉNÉFICES ── */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e9e2d5;border-radius:var(--r);padding:4px}
+.seg button{padding:11px 4px;border:none;border-radius:11px;background:none;font-size:.82rem;font-weight:700;color:var(--muted)}
+.seg button.active{background:var(--surface);color:var(--primary);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.carte{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.champ{display:flex;flex-direction:column;gap:4px;min-width:0}
+.champ label{font-size:.7rem;font-weight:700;color:var(--muted)}
+.champ input,.champ select{width:100%;padding:11px 10px;border:1.5px solid var(--border);border-radius:10px;font-size:1rem;font-weight:700;color:var(--primary);background:#fff}
+.lig{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;line-height:1.4}
+.lig b{font-family:monospace;white-space:nowrap}
+.lig.fort{font-weight:800;font-size:.95rem;border-top:1px solid var(--border);padding-top:8px}
+.gain{color:var(--ok)}.perte{color:var(--rupture)}
+.petit{font-size:.74rem;color:var(--muted);line-height:1.45}
+.carte-tete{display:flex;align-items:center;gap:8px}
+.carte-tete .nom{flex:1;font-size:.92rem;font-weight:700;color:var(--primary);min-width:0;overflow-wrap:anywhere}
+.btn-ico{min-width:42px;height:40px;border:1.5px solid var(--border);border-radius:10px;background:#fff;font-size:1rem;flex-shrink:0}
+.btn-ico.rouge{border-color:var(--danger)}
+.btn-2nd{padding:13px;background:none;color:var(--accent);border:1.5px solid var(--accent);border-radius:var(--r);font-size:.88rem;font-weight:700;width:100%}
+.mois-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mois-nav .nom{font-weight:800;color:var(--primary);text-transform:capitalize}
+.avis{background:#fff8e1;border-left:4px solid var(--gold);padding:10px 12px;font-size:.78rem;color:#5d4037;line-height:1.45}
+.modal-haute{max-height:88vh;overflow-y:auto}
+.taille-bloc{border:1px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px}
+
 /* ── TOAST ── */
 .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);background:#222;color:#fff;padding:12px 24px;border-radius:99px;font-size:.88rem;font-weight:600;z-index:999;transition:transform .28s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;pointer-events:none;max-width:90vw}
 .toast.show{transform:translateX(-50%) translateY(0)}
+.toast.warn{background:#e65100}
+.toast.alert{background:#b71c1c}
 </style>
 </head>
 <body>
@@ -153,6 +242,23 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
   </div>
 </div>
 
+<!-- ══ ÉCRAN INVENTAIRE D'OUVERTURE ══ -->
+<div id="screen-stock">
+  <div class="stock-topbar">
+    <div class="stk-title">📦 Inventaire d'ouverture</div>
+    <div class="stk-date" id="stock-date-label"></div>
+  </div>
+  <div class="stock-note" id="stock-note-text">
+    Entrez la livraison reçue ce matin pour chaque boisson.
+    Le stock de la veille est ajouté automatiquement.
+  </div>
+  <div class="stock-scroll" id="stock-art-list"></div>
+  <div class="stock-footer">
+    <button class="btn-stock-skip" onclick="passerInventaire()">Passer</button>
+    <button class="btn-stock-ok" onclick="confirmerInventaire()">✅ Confirmer</button>
+  </div>
+</div>
+
 <!-- ══ ÉCRAN PRINCIPAL ══ -->
 <div id="screen-main">
 
@@ -169,7 +275,8 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('commande',this)">🧾 Commande</button>
     <button class="tab-btn"       onclick="switchTab('journee',this)">📊 Journée</button>
-    <button class="tab-btn"       onclick="switchTab('params',this)">⚙️ Paramètres</button>
+    <button class="tab-btn"       id="tabbtn-achats" onclick="switchTab('achats',this)">📦 Achats</button>
+    <button class="tab-btn"       id="tabbtn-params" onclick="switchTab('params',this)">⚙️ Réglages</button>
   </div>
 
   <!-- ─ TAB COMMANDE ─ -->
@@ -208,17 +315,61 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
           <div class="stat-lbl">💰 Total FC aujourd'hui</div>
         </div>
       </div>
+      <!-- Section stock -->
+      <div id="stock-dash-wrap"></div>
       <div class="hist-title">Dernières commandes</div>
       <div id="hist-list" class="hist-list"></div>
     </div>
   </div>
 
-  <!-- ─ TAB PARAMÈTRES ─ -->
+  <!-- ─ TAB ACHATS (gérant) ─ -->
+  <div id="tab-achats" class="tab-pane">
+    <div class="params">
+      <div class="seg">
+        <button id="seg-ravit" class="active" onclick="voirAchats('ravit')">Ravitaillement</button>
+        <button id="seg-bilan" onclick="voirAchats('bilan')">Bénéfices</button>
+      </div>
+      <div id="vue-ravit" class="params" style="padding:0">
+        <div class="carte">
+          <div class="champ"><label for="ach-article">Boisson</label>
+            <select id="ach-article" onchange="choisirArticleAchat()"></select></div>
+          <div class="champs">
+            <div class="champ"><label for="ach-casiers">Nombre de casiers</label>
+              <input type="number" inputmode="numeric" min="0" id="ach-casiers" oninput="apercuAchat()"></div>
+            <div class="champ"><label for="ach-bpc">Bouteilles par casier</label>
+              <input type="number" inputmode="numeric" min="1" id="ach-bpc" oninput="apercuAchat()"></div>
+            <div class="champ"><label for="ach-vrac">Bouteilles en plus</label>
+              <input type="number" inputmode="numeric" min="0" id="ach-vrac" placeholder="0" oninput="apercuAchat()"></div>
+            <div class="champ"><label for="ach-pa">Prix d'achat / bouteille (FC)</label>
+              <input type="number" inputmode="decimal" min="0" id="ach-pa" oninput="apercuAchat()"></div>
+          </div>
+          <div id="ach-apercu"></div>
+          <button class="btn-2nd" onclick="ajouterLigneAchat()">+ Ajouter à la liste</button>
+        </div>
+        <div id="ach-liste"></div>
+        <h2>Derniers ravitaillements</h2>
+        <div id="ach-histo" class="hist-list"></div>
+      </div>
+      <div id="vue-bilan" class="params" style="padding:0;display:none"></div>
+    </div>
+  </div>
+
+  <!-- ─ TAB RÉGLAGES (gérant) ─ -->
   <div id="tab-params" class="tab-pane">
     <div class="params">
-      <h2>Prix des boissons</h2>
+      <h2>Boissons et prix de vente</h2>
       <div class="prix-list" id="prix-list"></div>
+      <button class="btn-2nd" onclick="ouvrirEditeur(null)">+ Ajouter une boisson</button>
       <button class="btn-save-params" onclick="sauvegarderPrix()">💾 Enregistrer les prix</button>
+      <hr class="sep">
+      <h2>Sécurité</h2>
+      <div class="pin-row">
+        <span class="prix-nom">🔒 Code gérant (PIN)</span>
+        <input class="pin-inp" type="tel" inputmode="numeric" id="inp-pin" maxlength="4" placeholder="1234">
+      </div>
+      <button class="btn-save-params" onclick="sauvegarderPin()" style="background:var(--accent)">
+        🔒 Enregistrer le PIN
+      </button>
       <hr class="sep">
       <h2>Données</h2>
       <button class="btn-export" onclick="exporterCSV()">📤 Exporter CSV du jour</button>
@@ -227,6 +378,9 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
   </div>
 
 </div><!-- /screen-main -->
+
+<!-- BOUTON RAVITAILLEMENT FLOTTANT -->
+<button class="btn-ravit" id="btn-ravit" onclick="ouvrirRavit()">📦</button>
 
 <!-- MODAL QUANTITÉ / TAILLE -->
 <div class="modal-overlay" id="modal-overlay" onclick="fermerModal(event)">
@@ -239,6 +393,46 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
       <button class="qte-btn" onclick="changeQte(+1)">+</button>
     </div>
     <button class="btn-confirmer" onclick="confirmerAjout()">Ajouter à la commande</button>
+  </div>
+</div>
+
+<!-- MODAL CODE GÉRANT -->
+<div class="modal-overlay" id="modal-ravit" onclick="fermerRavit(event)">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <!-- ÉTAPE 1 : PIN -->
+    <div id="ravit-pin-step">
+      <div class="modal-titre">🔒 Code gérant</div>
+      <div class="pin-display" id="pin-display">_ _ _ _</div>
+      <div class="pin-pad" id="pin-pad"></div>
+      <button class="btn-annuler" onclick="fermerRavit()">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ÉDITEUR DE BOISSON -->
+<div class="modal-overlay" id="modal-edit">
+  <div class="modal-sheet modal-haute">
+    <div class="modal-titre" id="edit-titre"></div>
+    <div class="champs" style="grid-template-columns:2fr 1fr;margin-bottom:12px">
+      <div class="champ"><label for="edit-nom">Nom de la boisson</label>
+        <input type="text" id="edit-nom" maxlength="24" autocomplete="off"></div>
+      <div class="champ"><label for="edit-emoji">Icône</label>
+        <select id="edit-emoji"></select></div>
+    </div>
+    <div id="edit-tailles"></div>
+    <button class="btn-2nd" style="margin-bottom:12px" onclick="ajouterTaille()">+ Ajouter une taille</button>
+    <button class="btn-confirmer" onclick="enregistrerBoisson()">💾 Enregistrer</button>
+    <button class="btn-annuler" onclick="fermerEditeur()">Annuler</button>
+  </div>
+</div>
+
+<!-- MODAL CONFIRMATION -->
+<div class="modal-overlay" id="modal-confirm">
+  <div class="modal-sheet">
+    <div class="modal-titre" id="confirm-titre"></div>
+    <p id="confirm-texte" style="font-size:.9rem;line-height:1.5;margin-bottom:18px;text-align:center"></p>
+    <button class="btn-confirmer" id="confirm-oui" style="background:var(--danger)"></button>
+    <button class="btn-annuler" onclick="fermerConfirm()">Annuler</button>
   </div>
 </div>
 
@@ -262,29 +456,607 @@ const CATALOGUE_DEFAUT = [
 ];
 
 // ══════════════════════════════════════════════════════
-//  STORAGE HELPERS  (try/catch → fonctionne aussi hors WebView)
+//  STORAGE HELPERS
 // ══════════════════════════════════════════════════════
 function lsGet(key, def){
   try{ const v=localStorage.getItem(key); return v!==null?JSON.parse(v):def; }catch(e){ return def; }
 }
-function lsSet(key,val){ try{ localStorage.setItem(key,JSON.stringify(val)); }catch(e){} }
+function lsSet(key,val){
+  try{ localStorage.setItem(key,JSON.stringify(val)); return true; }
+  catch(e){ setTimeout(()=>showToast('🚨 Mémoire pleine : donnée NON enregistrée',6000,'alert'),0); return false; }
+}
+function lsKeys(prefix){
+  const l=[];
+  try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k.indexOf(prefix)===0) l.push(k); } }catch(e){}
+  return l.sort();
+}
+function esc(t){ return String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'); }
 
 // ══════════════════════════════════════════════════════
 //  ÉTAT GLOBAL
 // ══════════════════════════════════════════════════════
-let catalogue = lsGet('kamo_catalogue', CATALOGUE_DEFAUT);
+let catalogue = migrerCatalogue(lsGet('kamo_catalogue', CATALOGUE_DEFAUT));
+
+// Chaque taille reçoit une clé fixe (k) : renommer une boisson ne casse ni le stock ni l'historique.
+// pa = prix d'achat moyen par bouteille (null = inconnu), bpc = bouteilles par casier.
+function bpcDefaut(b,v){ return (v.taille==='Petit'||b.emoji!=='🍺') ? 24 : 12; }
+function migrerCatalogue(cat){
+  cat.forEach(b=>b.variantes.forEach(v=>{
+    if(!v.k) v.k=articleKey(b.id,v.taille);
+    if(v.pa===undefined) v.pa=null;
+    if(!v.bpc) v.bpc=bpcDefaut(b,v);
+  }));
+  return cat;
+}
+function trouverVariante(k){
+  for(const b of catalogue) for(const v of b.variantes) if(v.k===k) return {b,v};
+  return null;
+}
+function nomComplet(b,v){ return b.label+(v.taille?' ('+v.taille+')':''); }
 let serveurActif = lsGet('kamo_serveur_actif','');
-let panier   = [];   // [{id,label,taille,pu,qte,sous_total}]
+let panier   = [];
 let modalId  = null;
 let modalTaille = null;
 let qteModal = 1;
 
-// Clé du jour pour les commandes
+// PIN courant
+function getPin(){ return lsGet('kamo_pin','1234'); }
+
+// Clé du jour
 function todayKey(){ return 'kamo_cmds_'+new Date().toISOString().slice(0,10); }
 function getCommandes(){ return lsGet(todayKey(),[]); }
 function saveCommande(cmd){ const cmds=getCommandes(); cmds.push(cmd); lsSet(todayKey(),cmds); }
 function getCounter(){ return lsGet('kamo_counter',0); }
 function incrCounter(){ const n=getCounter()+1; lsSet('kamo_counter',n); return n; }
+
+// ══════════════════════════════════════════════════════
+//  GESTION DES STOCKS
+// ══════════════════════════════════════════════════════
+const SEUIL_ALERTE = 10;
+
+// Clé stock : 'kamo_stock_YYYY-MM-DD'
+function stockDateKey(dateStr){ return 'kamo_stock_'+dateStr; }
+function todayDateStr(){ return new Date().toISOString().slice(0,10); }
+function getStockData(){ return lsGet(stockDateKey(todayDateStr()), null); }
+function saveStockData(data){ return lsSet(stockDateKey(todayDateStr()), data); }
+// Dernier stock connu avant aujourd'hui (même si la terrasse a été fermée plusieurs jours)
+function getDernierStock(){
+  const auj=stockDateKey(todayDateStr());
+  const cles=lsKeys('kamo_stock_').filter(k=>k<auj);
+  return cles.length ? lsGet(cles[cles.length-1],null) : null;
+}
+// Stock du jour ; s'il n'existe pas encore, repart du reste du dernier jour connu
+function getStockCourant(){
+  const data=getStockData();
+  if(data) return data;
+  const prec=getDernierStock();
+  const neuf={initialise:false, articles:{}, ravitaillements:[]};
+  if(prec) Object.keys(prec.articles).forEach(k=>{
+    const a=prec.articles[k];
+    if(trouverVariante(k)) neuf.articles[k]={label:a.label,emoji:a.emoji,initial:a.restant,restant:a.restant};
+  });
+  return neuf;
+}
+
+// Clé article : 'nkoy' ou 'heineken_Grand'
+function articleKey(id, taille){ return taille ? id+'_'+taille : id; }
+
+// Tous les articles (id + taille) du catalogue courant
+function getAllArticles(){
+  const list=[];
+  catalogue.forEach(b=>{
+    b.variantes.forEach(v=>{
+      list.push({
+        key: v.k,
+        id: b.id,
+        taille: v.taille,
+        label: nomComplet(b,v),
+        emoji: b.emoji
+      });
+    });
+  });
+  return list;
+}
+
+// Vérifier si l'inventaire d'aujourd'hui a été saisi
+function stockInitialise(){
+  const data=getStockData();
+  return data && data.initialise===true;
+}
+
+// Construire et afficher l'écran inventaire
+function afficherEcranStock(nomServeur){
+  const hier = getStockData() || getDernierStock();
+  const articles = getAllArticles();
+
+  // Note
+  if(hier){
+    document.getElementById('stock-note-text').textContent =
+      'Le reste du dernier jour est repris automatiquement. Les casiers achetés se saisissent dans l\'onglet Achats : ne les comptez pas une deuxième fois ici.';
+  }
+
+  // Date label
+  const d=new Date();
+  document.getElementById('stock-date-label').textContent =
+    d.toLocaleDateString('fr-FR',{weekday:'short',day:'2-digit',month:'2-digit'});
+
+  // Construire la liste
+  const list=document.getElementById('stock-art-list');
+  list.innerHTML='';
+  articles.forEach(art=>{
+    const hierRestant = hier && hier.articles[art.key] !== undefined
+      ? hier.articles[art.key].restant : 0;
+    const row=document.createElement('div');
+    row.className='stock-art-row';
+    row.innerHTML=`
+      <span class="stock-art-emoji">${art.emoji}</span>
+      <div class="stock-art-info">
+        <div class="stock-art-nom">${esc(art.label)}</div>
+        <div class="stock-art-hier" id="hier_${art.key}">
+          ${hier ? 'Reste : '+hierRestant+' bouteilles' : 'Premier jour — saisissez le stock total'}
+        </div>
+      </div>
+      <div class="stock-art-right">
+        <div class="stock-liv-lbl">Livraison</div>
+        <input class="stock-inp" type="number" min="0" value="0"
+               id="liv_${art.key}" oninput="updateStockTotal('${art.key}',${hierRestant})">
+        <div class="stock-tot" id="tot_${art.key}">= ${hierRestant}</div>
+      </div>`;
+    list.appendChild(row);
+  });
+
+  document.getElementById('screen-start').style.display='none';
+  document.getElementById('screen-stock').style.display='flex';
+}
+
+function updateStockTotal(key, hierRestant){
+  const inp=document.getElementById('liv_'+key);
+  const val=parseInt(inp.value)||0;
+  const tot=hierRestant+val;
+  const el=document.getElementById('tot_'+key);
+  if(el) el.textContent='= '+tot;
+}
+
+function confirmerInventaire(){
+  const avant=getStockData();
+  const hier=avant || getDernierStock();
+  const articles=getAllArticles();
+  const data={ initialise:true, articles:{}, ravitaillements:(avant&&avant.ravitaillements)||[] };
+
+  articles.forEach(art=>{
+    const hierRestant = hier && hier.articles[art.key] !== undefined
+      ? hier.articles[art.key].restant : 0;
+    const inp=document.getElementById('liv_'+art.key);
+    const livraison=parseInt((inp&&inp.value)||0)||0;
+    const total=hierRestant+livraison;
+    data.articles[art.key]={
+      label: art.label,
+      emoji: art.emoji,
+      initial: total,
+      restant: total
+    };
+  });
+
+  saveStockData(data);
+  ouvrirMainDepuisStock();
+}
+
+function passerInventaire(){
+  ouvrirMainDepuisStock();
+}
+
+function ouvrirMainDepuisStock(){
+  document.getElementById('screen-stock').style.display='none';
+  document.getElementById('screen-main').style.display='block';
+  document.getElementById('btn-ravit').classList.add('show');
+  buildBoissonsGrid();
+  rafraichirDashboard();
+}
+
+// ── Déduire du stock après impression ─────────────────
+function deduireStock(panierItems){
+  const data=getStockCourant();
+
+  const alertes=[];
+  panierItems.forEach(it=>{
+    const key=it.k||articleKey(it.id, it.taille);
+    if(data.articles[key]!==undefined){
+      data.articles[key].restant=Math.max(0, data.articles[key].restant - it.qte);
+      const restant=data.articles[key].restant;
+      const label=data.articles[key].label;
+      if(restant===0){
+        alertes.push({type:'alert', msg:'🚨 RUPTURE : '+label+' épuisé !'});
+      } else if(restant<=SEUIL_ALERTE){
+        alertes.push({type:'warn', msg:'⚠️ Stock bas : '+label+' — '+restant+' restants'});
+      }
+    }
+  });
+
+  saveStockData(data);
+  updateStockBadges();
+
+  // Afficher les alertes en séquence
+  alertes.forEach((a,i)=>{
+    setTimeout(()=>showToast(a.msg, 3500, a.type), i*1000);
+  });
+}
+
+// ── Mettre à jour les badges sur la grille ────────────
+function updateStockBadges(){
+  const data=getStockCourant();
+
+  // Un badge par bouton : total des tailles ; RUPTURE seulement si toutes sont épuisées
+  catalogue.forEach(b=>{
+    const el=document.getElementById('badge_'+b.id);
+    const overlay=document.getElementById('overlay_'+b.id);
+    if(!el) return;
+    const restes=b.variantes.filter(v=>data.articles[v.k]!==undefined).map(v=>data.articles[v.k].restant);
+    if(!restes.length){ el.style.display='none'; overlay.style.display='none'; return; }
+    const total=restes.reduce((s,n)=>s+n,0);
+    el.style.display='';
+    el.textContent=total;
+    el.className='stock-badge '+(total===0?'empty':restes.some(n=>n<=SEUIL_ALERTE)?'low':'ok');
+    overlay.style.display=total===0?'flex':'none';
+  });
+}
+
+// ── Dashboard stock ───────────────────────────────────
+function renderStockDash(){
+  const wrap=document.getElementById('stock-dash-wrap');
+  if(!wrap) return;
+  const data=getStockCourant();
+  const suivis=getAllArticles().filter(a=>data.articles[a.key]!==undefined);
+  if(!suivis.length){ wrap.innerHTML=''; return; }
+
+  let html=`<div class="stock-dash-card">
+    <div class="stock-dash-header">📦 Stock actuel <span>initial → restant</span></div>`;
+
+  suivis.forEach(a=>{
+    const art=data.articles[a.key];
+    const pct = art.initial>0 ? Math.round(art.restant/art.initial*100) : 0;
+    const cls = art.restant===0?'empty': art.restant<=SEUIL_ALERTE?'low':'ok';
+    const barColor = art.restant===0?'var(--rupture)': art.restant<=SEUIL_ALERTE?'var(--warn)':'var(--ok)';
+    html+=`<div class="stock-dash-row">
+      <span>${a.emoji}</span>
+      <span class="stock-dash-nom">${esc(a.label)}</span>
+      <div class="stock-dash-bar-wrap">
+        <div class="stock-dash-bar" style="width:${pct}%;background:${barColor}"></div>
+      </div>
+      <span class="stock-dash-nb ${cls}">${art.restant}</span>
+    </div>`;
+  });
+
+  // Ravitaillements du jour
+  if(data.ravitaillements && data.ravitaillements.length>0){
+    html+=`<div class="stock-dash-row" style="background:#f9fbe7;flex-direction:column;align-items:flex-start;gap:4px">
+      <span style="font-size:.7rem;font-weight:700;color:var(--muted)">RAVITAILLEMENTS DU JOUR</span>`;
+    data.ravitaillements.forEach(r=>{
+      html+=`<span style="font-size:.75rem">• ${r.heure} — ${esc(r.label)} +${r.qte}</span>`;
+    });
+    html+=`</div>`;
+  }
+
+  html+=`</div>`;
+  wrap.innerHTML=html;
+}
+
+// ══════════════════════════════════════════════════════
+//  CODE GÉRANT (PIN) — protège Achats et Réglages
+// ══════════════════════════════════════════════════════
+let pinSaisi='';
+let adminOK=false;      // vrai après le bon PIN, jusqu'au retour à la Commande
+let apresPin=null;
+
+function buildPinPad(){
+  const pad=document.getElementById('pin-pad');
+  pad.innerHTML='';
+  [1,2,3,4,5,6,7,8,9,'DEL',0,'OK'].forEach(k=>{
+    const btn=document.createElement('button');
+    btn.className='pin-key'+(k==='DEL'?' del':'');
+    btn.textContent=k;
+    btn.addEventListener('click',()=>presserPinKey(k));
+    pad.appendChild(btn);
+  });
+}
+
+function presserPinKey(k){
+  if(k==='DEL'){ pinSaisi=pinSaisi.slice(0,-1); }
+  else if(k==='OK'){ verifierPin(); return; }
+  else if(pinSaisi.length<String(getPin()).length){ pinSaisi+=String(k); }
+  majAffichagePin();
+  if(pinSaisi.length===String(getPin()).length) setTimeout(verifierPin, 200);
+}
+
+function majAffichagePin(){
+  const stars='●'.repeat(pinSaisi.length)+'_'.repeat(Math.max(0,String(getPin()).length-pinSaisi.length));
+  document.getElementById('pin-display').textContent=stars.split('').join(' ');
+}
+
+function verifierPin(){
+  if(!pinSaisi || !apresPin) return;
+  if(pinSaisi===String(getPin())){
+    const suite=apresPin;
+    adminOK=true;
+    fermerRavit();
+    suite();
+  } else {
+    showToast('❌ Code incorrect', 2000, 'alert');
+    pinSaisi='';
+    majAffichagePin();
+  }
+}
+
+function demanderPin(suite){
+  if(adminOK){ suite(); return; }
+  apresPin=suite;
+  pinSaisi='';
+  buildPinPad();
+  majAffichagePin();
+  document.getElementById('modal-ravit').classList.add('open');
+}
+
+// Bouton 📦 : ouvre directement la saisie d'un ravitaillement
+function ouvrirRavit(){
+  voirAchats('ravit');
+  switchTab('achats',document.getElementById('tabbtn-achats'));
+}
+
+function fermerRavit(e){
+  if(!e || e.target===document.getElementById('modal-ravit')){
+    document.getElementById('modal-ravit').classList.remove('open');
+    pinSaisi=''; apresPin=null;
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  ACHATS — RAVITAILLEMENT
+// ══════════════════════════════════════════════════════
+let lignesAchat=[];    // liste en cours de saisie
+let moisBilan=null;    // 'AAAA-MM' affiché dans Bénéfices
+
+function getAchats(){ return lsGet('kamo_achats',[]); }
+function numVal(id){ const n=parseFloat(String(document.getElementById(id).value).replace(',','.')); return isNaN(n)?0:n; }
+function fmtR(n){ return fmtFC(Math.round(n)); }
+function ligneHtml(nom,val,cls){ return `<div class="lig ${cls||''}"><span>${nom}</span><b>${val}</b></div>`; }
+function gainHtml(nom,n,cls){
+  return `<div class="lig ${cls||''}"><span>${nom}</span><b class="${n<0?'perte':'gain'}">${fmtR(n)} FC</b></div>`;
+}
+
+function voirAchats(vue){
+  ['ravit','bilan'].forEach(v=>{
+    document.getElementById('seg-'+v).classList.toggle('active',v===vue);
+    document.getElementById('vue-'+v).style.display = v===vue ? 'flex' : 'none';
+  });
+  if(vue==='bilan') renderBilan();
+}
+
+function rafraichirAchats(){
+  const sel=document.getElementById('ach-article');
+  const avant=sel.value;
+  sel.innerHTML=getAllArticles().map(a=>`<option value="${esc(a.key)}">${a.emoji} ${esc(a.label)}</option>`).join('');
+  if(avant && trouverVariante(avant)) sel.value=avant;
+  if(sel.value!==avant || !document.getElementById('ach-bpc').value) choisirArticleAchat(); else apercuAchat();
+  renderListeAchat();
+  renderHistoAchats();
+  renderBilan();
+}
+
+function choisirArticleAchat(){
+  const t=trouverVariante(document.getElementById('ach-article').value);
+  document.getElementById('ach-casiers').value='';
+  document.getElementById('ach-vrac').value='';
+  document.getElementById('ach-bpc').value=t?t.v.bpc:'';
+  // On propose le dernier prix payé, sinon le prix d'achat des réglages
+  document.getElementById('ach-pa').value=!t?'':(t.v.dernierPa||(t.v.pa===null?'':Math.round(t.v.pa)));
+  apercuAchat();
+}
+
+function lireLigneAchat(){
+  const t=trouverVariante(document.getElementById('ach-article').value);
+  if(!t) return null;
+  const casiers=numVal('ach-casiers'), bpc=Math.floor(numVal('ach-bpc')), vrac=Math.floor(numVal('ach-vrac')), pa=numVal('ach-pa');
+  const qte=Math.round(casiers*bpc)+vrac;
+  return {key:t.v.k, label:nomComplet(t.b,t.v), casiers, bpc, vrac, qte, pa, pv:t.v.fc, total:qte*pa};
+}
+
+function detailLigne(l){
+  const c=l.casiers?`${fmtFC(l.casiers)} casier${l.casiers>1?'s':''} × ${l.bpc}`:'';
+  const v=l.vrac?`${l.vrac} en plus`:'';
+  return [c,v].filter(Boolean).join(' + ')+` = ${fmtFC(l.qte)} bouteilles`;
+}
+
+function apercuAchat(){
+  const l=lireLigneAchat(), el=document.getElementById('ach-apercu');
+  if(!l||l.qte<=0||l.pa<=0){ el.innerHTML='<div class="petit">Saisissez les casiers et le prix d\'achat pour voir le bénéfice prévu.</div>'; return; }
+  const parB=l.pv-l.pa;
+  el.innerHTML=
+    `<div class="petit">${detailLigne(l)}</div>`+
+    ligneHtml('Total achat',fmtR(l.total)+' FC')+
+    ligneHtml(`Vente à ${fmtFC(l.pv)} FC`,fmtR(l.qte*l.pv)+' FC')+
+    gainHtml('Bénéfice prévu',l.qte*parB,'fort')+
+    (parB<0?'<div class="petit perte">Attention : le prix de vente est plus bas que le prix d\'achat.</div>':'');
+}
+
+function ajouterLigneAchat(){
+  const l=lireLigneAchat();
+  if(!l){ showToast('Choisissez une boisson'); return; }
+  if(l.casiers<0||l.vrac<0||l.qte<=0){ showToast('Saisissez le nombre de casiers'); return; }
+  if(l.casiers>0&&l.bpc<1){ showToast('Saisissez les bouteilles par casier'); return; }
+  if(l.pa<=0){ showToast('Saisissez le prix d\'achat par bouteille'); return; }
+  lignesAchat.push(l);
+  choisirArticleAchat();
+  renderListeAchat();
+  showToast('Ajouté : '+l.label);
+}
+
+function retirerLigneAchat(i){ lignesAchat.splice(i,1); renderListeAchat(); }
+
+function renderListeAchat(){
+  const el=document.getElementById('ach-liste');
+  if(!lignesAchat.length){ el.innerHTML=''; return; }
+  // Le prix de vente peut avoir changé dans les réglages depuis la saisie
+  lignesAchat.forEach(l=>{ const t=trouverVariante(l.key); if(t){ l.pv=t.v.fc; l.label=nomComplet(t.b,t.v); } });
+  const tot=lignesAchat.reduce((s,l)=>s+l.total,0);
+  const vente=lignesAchat.reduce((s,l)=>s+l.qte*l.pv,0);
+  el.innerHTML='<div class="carte">'+lignesAchat.map((l,i)=>`
+    <div style="border-bottom:1px dashed var(--border);padding-bottom:8px">
+      <div class="carte-tete"><span class="nom">${esc(l.label)}</span>
+        <button class="btn-del" aria-label="Retirer" onclick="retirerLigneAchat(${i})">×</button></div>
+      <div class="petit">${detailLigne(l)} à ${fmtR(l.pa)} FC</div>
+      ${ligneHtml('Achat',fmtR(l.total)+' FC')}
+      ${gainHtml('Bénéfice prévu',l.qte*(l.pv-l.pa))}
+    </div>`).join('')+
+    ligneHtml('TOTAL ACHAT',fmtR(tot)+' FC','fort')+
+    ligneHtml('Vente prévue',fmtR(vente)+' FC')+
+    gainHtml('BÉNÉFICE PRÉVU',vente-tot,'fort')+
+    '<button class="btn-confirmer" onclick="validerAchat()">✅ Valider le ravitaillement</button></div>';
+}
+
+function validerAchat(){
+  if(!lignesAchat.length) return;
+  const now=new Date();
+  const stock=getStockCourant();
+  const heure=now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const id=now.getTime();
+  lignesAchat.forEach(l=>{
+    const t=trouverVariante(l.key); if(!t) return;
+    const art=stock.articles[l.key]||(stock.articles[l.key]={initial:0,restant:0});
+    art.label=l.label; art.emoji=t.b.emoji;
+    // Prix d'achat moyen : les bouteilles encore en stock gardent leur ancien prix
+    l.paAvant=t.v.pa; l.dernierAvant=t.v.dernierPa||null;
+    t.v.pa = t.v.pa===null||art.restant<=0 ? l.pa : (art.restant*t.v.pa+l.qte*l.pa)/(art.restant+l.qte);
+    l.paApres=t.v.pa;
+    t.v.dernierPa=l.pa;
+    if(l.casiers>0) t.v.bpc=l.bpc;
+    art.restant+=l.qte; art.initial+=l.qte;
+    stock.ravitaillements.push({achat:id,heure,key:l.key,label:l.label,qte:l.qte});
+  });
+  const achats=getAchats();
+  achats.push({id, jour:todayDateStr(), date:now.toLocaleDateString('fr-FR'), heure,
+    lignes:lignesAchat, total:lignesAchat.reduce((s,l)=>s+l.total,0)});
+  if(!lsSet('kamo_achats',achats)){ catalogue=migrerCatalogue(lsGet('kamo_catalogue',CATALOGUE_DEFAUT)); return; }
+  saveStockData(stock);
+  lsSet('kamo_catalogue',catalogue);
+  lignesAchat=[];
+  buildBoissonsGrid();
+  rafraichirAchats();
+  showToast('✅ Ravitaillement enregistré, stock mis à jour');
+}
+
+function renderHistoAchats(){
+  const el=document.getElementById('ach-histo');
+  const achats=getAchats().slice(-20).reverse();
+  if(!achats.length){ el.innerHTML='<div class="empty-state">Aucun ravitaillement enregistré.</div>'; return; }
+  el.innerHTML=achats.map(a=>`<div class="hist-card">
+    <div class="hist-top"><span class="hist-num">${esc(a.date)} à ${esc(a.heure)}</span>
+      <span class="hist-total">${fmtR(a.total)} FC</span></div>
+    ${a.lignes.map(l=>`<div class="hist-lines">${esc(l.label)} : ${detailLigne(l)} à ${fmtR(l.pa)} FC</div>`).join('')}
+    <button class="btn-danger-sm" style="margin-top:8px" onclick="annulerAchat(${a.id})">Annuler cet achat</button>
+  </div>`).join('');
+}
+
+function annulerAchat(id){
+  const a=getAchats().find(x=>x.id===id); if(!a) return;
+  demanderConfirm('Annuler cet achat ?',
+    `L'achat du ${a.date} (${fmtR(a.total)} FC) sera supprimé et ses bouteilles seront retirées du stock.`,
+    'Oui, annuler l\'achat',()=>{
+      const stock=getStockCourant();
+      [...a.lignes].reverse().forEach(l=>{
+        const art=stock.articles[l.key];
+        if(art){ art.restant=Math.max(0,art.restant-l.qte); art.initial=Math.max(art.restant,art.initial-l.qte); }
+        const t=trouverVariante(l.key);
+        // Remettre l'ancien prix d'achat, sauf s'il a changé depuis
+        if(t && t.v.pa===l.paApres){ t.v.pa=l.paAvant; t.v.dernierPa=l.dernierAvant; }
+      });
+      stock.ravitaillements=stock.ravitaillements.filter(r=>r.achat!==id);
+      saveStockData(stock);
+      lsSet('kamo_catalogue',catalogue);
+      lsSet('kamo_achats',getAchats().filter(x=>x.id!==id));
+      buildBoissonsGrid();
+      rafraichirAchats();
+      showToast('Achat annulé');
+    });
+}
+
+// ══════════════════════════════════════════════════════
+//  BÉNÉFICES DU MOIS
+// ══════════════════════════════════════════════════════
+function calculerBilan(mois){
+  const par={}, paSupprimes=lsGet('kamo_pa_supprimes',{});
+  const ligne=(k,label)=>{
+    if(!par[k]){ const t=trouverVariante(k);
+      par[k]={label:t?nomComplet(t.b,t.v):label, achQte:0,achTot:0,venQte:0,ca:0,gain:0,sansPa:0}; }
+    return par[k];
+  };
+  getAchats().filter(a=>a.jour.slice(0,7)===mois).forEach(a=>a.lignes.forEach(l=>{
+    const p=ligne(l.key,l.label); p.achQte+=l.qte; p.achTot+=l.total;
+  }));
+  lsKeys('kamo_cmds_'+mois).forEach(c=>lsGet(c,[]).forEach(cmd=>cmd.items.forEach(it=>{
+    const k=it.k||articleKey(it.id,it.taille), p=ligne(k,it.label);
+    p.venQte+=it.qte; p.ca+=it.sous_total;
+    // Vente faite avant de connaître le prix d'achat : on prend le prix d'achat actuel
+    let pa=it.pa;
+    if(pa===null||pa===undefined){ const t=trouverVariante(k); pa=t?t.v.pa:(paSupprimes[k]||null); }
+    if(pa===null) p.sansPa+=it.qte; else p.gain+=it.sous_total-it.qte*pa;
+  })));
+  const lignes=Object.keys(par).map(k=>par[k]).sort((a,b)=>b.gain-a.gain);
+  const som=c=>lignes.reduce((s,l)=>s+l[c],0);
+  return {lignes, achats:som('achTot'), ca:som('ca'), gain:som('gain'), venQte:som('venQte'), sansPa:som('sansPa')};
+}
+
+function calculerStockValeur(){
+  const st=getStockCourant(), r={qte:0,achat:0,vente:0,sansPa:0};
+  catalogue.forEach(b=>b.variantes.forEach(v=>{
+    const a=st.articles[v.k]; if(!a||!a.restant) return;
+    if(v.pa===null){ r.sansPa+=a.restant; return; }
+    r.qte+=a.restant; r.achat+=a.restant*v.pa; r.vente+=a.restant*v.fc;
+  }));
+  return r;
+}
+
+function changerMois(d){
+  const [a,m]=moisBilan.split('-').map(Number);
+  const n=a*12+m-1+d;
+  moisBilan=Math.floor(n/12)+'-'+String(n%12+1).padStart(2,'0');
+  renderBilan();
+}
+
+function renderBilan(){
+  const actuel=todayDateStr().slice(0,7);
+  if(!moisBilan) moisBilan=actuel;
+  const b=calculerBilan(moisBilan), s=calculerStockValeur();
+  const [a,m]=moisBilan.split('-').map(Number);
+  const nom=new Date(a,m-1,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  let h=`<div class="mois-nav">
+      <button class="btn-ico" aria-label="Mois précédent" onclick="changerMois(-1)">‹</button>
+      <span class="nom">${nom}</span>
+      <button class="btn-ico" aria-label="Mois suivant" onclick="changerMois(1)" ${moisBilan>=actuel?'disabled style="opacity:.3"':''}>›</button>
+    </div>
+    <div class="carte">
+      <div class="stat-lbl" style="margin:0">Bénéfice du mois</div>
+      <div class="stat-val ${b.gain<0?'perte':'gain'}" id="bilan-gain" style="font-size:1.8rem">${fmtR(b.gain)} FC</div>
+      ${ligneHtml('Ventes ('+fmtFC(b.venQte)+' bouteilles)',fmtR(b.ca)+' FC')}
+      ${ligneHtml('Achats payés ce mois',fmtR(b.achats)+' FC')}
+      <div class="petit">Le bénéfice compte seulement les bouteilles vendues : prix de vente moins prix d'achat. Les bouteilles achetées mais pas encore vendues sont dans le stock ci-dessous.</div>
+    </div>`;
+  if(b.sansPa) h+=`<div class="avis">${fmtFC(b.sansPa)} bouteilles vendues n'ont pas de prix d'achat et ne sont pas comptées dans le bénéfice. Ajoutez ce prix dans Réglages.</div>`;
+  if(moisBilan===actuel){
+    h+=`<h2>Stock restant</h2><div class="carte">
+      ${ligneHtml(fmtFC(s.qte)+' bouteilles, payées',fmtR(s.achat)+' FC')}
+      ${ligneHtml('Vente prévue',fmtR(s.vente)+' FC')}
+      ${gainHtml('Bénéfice à venir',s.vente-s.achat,'fort')}
+      ${s.sansPa?`<div class="petit">${fmtFC(s.sansPa)} bouteilles sans prix d'achat ne sont pas comptées.</div>`:''}
+    </div>`;
+  }
+  h+='<h2>Par boisson</h2>';
+  h+=b.lignes.length?b.lignes.map(l=>`<div class="carte" style="gap:4px">
+      <div class="carte-tete"><span class="nom">${esc(l.label)}</span></div>
+      ${ligneHtml('Acheté : '+fmtFC(l.achQte),fmtR(l.achTot)+' FC')}
+      ${ligneHtml('Vendu : '+fmtFC(l.venQte),fmtR(l.ca)+' FC')}
+      ${l.sansPa&&l.sansPa===l.venQte?ligneHtml('Bénéfice','prix d\'achat ?'):gainHtml('Bénéfice',l.gain)}
+    </div>`).join(''):'<div class="empty-state">Aucun achat ni vente ce mois-ci.</div>';
+  document.getElementById('vue-bilan').innerHTML=h;
+}
 
 // ══════════════════════════════════════════════════════
 //  INIT
@@ -294,7 +1066,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   buildPrixForm();
   // Reprendre la session si serveur déjà connu
   if(serveurActif){
-    document.getElementById('inp-serveur').value = serveurActif;
+    document.getElementById('inp-serveur').value=serveurActif;
     activerServeur(serveurActif);
   }
   // Détection Sunmi
@@ -309,119 +1081,152 @@ window.addEventListener('DOMContentLoaded',()=>{
 //  DÉMARRAGE / SERVEUR
 // ══════════════════════════════════════════════════════
 function demarrer(){
-  const n = document.getElementById('inp-serveur').value.trim();
+  const n=document.getElementById('inp-serveur').value.trim();
   if(!n){ showToast('Saisissez le nom du serveur'); return; }
-  lsSet('kamo_serveur_actif', n);
+  lsSet('kamo_serveur_actif',n);
   activerServeur(n);
 }
 
 function activerServeur(nom){
-  serveurActif = nom;
-  document.getElementById('disp-serveur').textContent = nom;
-  const badge = document.getElementById('hbar-badge');
-  badge.textContent = nom;
-  badge.style.display = '';
-  document.getElementById('screen-start').style.display = 'none';
-  document.getElementById('screen-main').style.display  = 'block';
-  rafraichirDashboard();
+  serveurActif=nom;
+  document.getElementById('disp-serveur').textContent=nom;
+  const badge=document.getElementById('hbar-badge');
+  badge.textContent=nom; badge.style.display='';
+
+  // Vérifier si le stock du jour est initialisé
+  if(!stockInitialise()){
+    afficherEcranStock(nom);
+  } else {
+    document.getElementById('screen-start').style.display='none';
+    document.getElementById('screen-main').style.display='block';
+    document.getElementById('btn-ravit').classList.add('show');
+    buildBoissonsGrid();
+    rafraichirDashboard();
+  }
 }
 
 function changerServeur(){
-  document.getElementById('screen-main').style.display  = 'none';
-  document.getElementById('screen-start').style.display = 'flex';
-  document.getElementById('inp-serveur').value = serveurActif;
+  document.getElementById('screen-main').style.display='none';
+  document.getElementById('btn-ravit').classList.remove('show');
+  document.getElementById('screen-start').style.display='flex';
+  document.getElementById('inp-serveur').value=serveurActif;
+  switchTab('commande',document.querySelector('.tab-btn'));
+  document.getElementById('btn-ravit').classList.remove('show');
 }
 
 // ══════════════════════════════════════════════════════
 //  ONGLETS
 // ══════════════════════════════════════════════════════
-function switchTab(id, btn){
+function switchTab(id,btn){
+  if((id==='achats'||id==='params') && !adminOK){ demanderPin(()=>switchTab(id,btn)); return; }
+  if(id==='commande'||id==='journee') adminOK=false;   // on reverrouille en quittant l'espace gérant
+  document.getElementById('btn-ravit').classList.toggle('show', id==='commande'||id==='journee');
   document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById('tab-'+id).classList.add('active');
   btn.classList.add('active');
   if(id==='journee') rafraichirDashboard();
-  if(id==='params')  buildPrixForm();
+  if(id==='params'){ buildPrixForm(); document.getElementById('inp-pin').value=getPin(); }
+  if(id==='achats')  rafraichirAchats();
 }
 
 // ══════════════════════════════════════════════════════
-//  GRILLE BOISSONS
+//  GRILLE BOISSONS (avec badges stock)
 // ══════════════════════════════════════════════════════
 function buildBoissonsGrid(){
-  const grid = document.getElementById('boissons-grid');
-  grid.innerHTML = '';
+  const grid=document.getElementById('boissons-grid');
+  grid.innerHTML='';
+
   catalogue.forEach(b=>{
-    const prixStr = b.variantes.length===1
+    const prixStr=b.variantes.length===1
       ? fmtFC(b.variantes[0].fc)
       : b.variantes.map(v=>fmtFC(v.fc)).join(' / ');
-    const btn = document.createElement('button');
-    btn.className = 'boit-btn';
-    btn.style.background = '#'+b.couleur;
-    btn.innerHTML = `<span class="boit-emoji">${b.emoji}</span>
-                     <span class="boit-nom">${b.label}</span>
-                     <span class="boit-prix">${prixStr} FC</span>`;
+
+    const btn=document.createElement('button');
+    btn.className='boit-btn';
+    btn.style.background='#'+b.couleur;
+
+    // Badge et overlay remplis par updateStockBadges
+    const badgeHtml=`<span class="stock-badge ok" id="badge_${b.id}" style="display:none"></span>`;
+    const overlayHtml=`<div class="rupture-overlay" id="overlay_${b.id}" style="display:none">
+        <span class="rupture-label">RUPTURE</span></div>`;
+
+    btn.innerHTML=`${badgeHtml}
+      <span class="boit-emoji">${b.emoji}</span>
+      <span class="boit-nom">${esc(b.label)}</span>
+      <span class="boit-prix">${prixStr} FC</span>
+      ${overlayHtml}`;
+
     btn.addEventListener('click',()=>ouvrirModal(b.id));
     grid.appendChild(btn);
   });
+
+  // Appliquer les badges immédiatement si stock dispo
+  updateStockBadges();
 }
 
 // ══════════════════════════════════════════════════════
 //  MODAL
 // ══════════════════════════════════════════════════════
 function ouvrirModal(id){
-  modalId = id; qteModal = 1;
-  const b = catalogue.find(x=>x.id===id);
-  document.getElementById('modal-titre').textContent = b.label;
-  document.getElementById('qte-val').textContent = '1';
+  modalId=id; qteModal=1;
+  const b=catalogue.find(x=>x.id===id);
+  document.getElementById('modal-titre').textContent=b.label;
+  document.getElementById('qte-val').textContent='1';
 
-  const tGrid = document.getElementById('taille-grid');
-  tGrid.innerHTML = '';
+  const tGrid=document.getElementById('taille-grid');
+  tGrid.innerHTML='';
 
-  if(b.variantes.length > 1){
-    tGrid.style.display = 'grid';
-    modalTaille = b.variantes[0].taille;
+  if(b.variantes.length>1){
+    tGrid.style.display='grid';
+    modalTaille=b.variantes[0].k;
     b.variantes.forEach((v,i)=>{
-      const btn = document.createElement('button');
-      btn.className = 'taille-btn'+(i===0?' sel':'');
-      btn.innerHTML = v.taille+'<span class="taille-sub">'+fmtFC(v.fc)+' FC</span>';
+      const btn=document.createElement('button');
+      btn.className='taille-btn'+(i===0?' sel':'');
+      // Afficher stock restant si dispo
+      const key=v.k;
+      const stockData=getStockCourant();
+      const restant=stockData&&stockData.articles[key]!==undefined
+        ? ' · '+stockData.articles[key].restant+' restantes' : '';
+      btn.innerHTML=esc(v.taille)+'<span class="taille-sub">'+fmtFC(v.fc)+' FC'+restant+'</span>';
       btn.addEventListener('click',()=>{
         tGrid.querySelectorAll('.taille-btn').forEach(b=>b.classList.remove('sel'));
         btn.classList.add('sel');
-        modalTaille = v.taille;
+        modalTaille=v.k;
       });
       tGrid.appendChild(btn);
     });
   } else {
-    tGrid.style.display = 'none';
-    modalTaille = '';
+    tGrid.style.display='none';
+    modalTaille=b.variantes[0].k;
   }
 
   document.getElementById('modal-overlay').classList.add('open');
 }
 
 function fermerModal(e){
-  if(!e || e.target===document.getElementById('modal-overlay')){
+  if(!e||e.target===document.getElementById('modal-overlay')){
     document.getElementById('modal-overlay').classList.remove('open');
-    modalId = null;
+    modalId=null;
   }
 }
 
 function changeQte(d){
-  qteModal = Math.max(1, Math.min(30, qteModal+d));
-  document.getElementById('qte-val').textContent = qteModal;
+  qteModal=Math.max(1,Math.min(30,qteModal+d));
+  document.getElementById('qte-val').textContent=qteModal;
 }
 
 function confirmerAjout(){
   if(!modalId) return;
-  const b = catalogue.find(x=>x.id===modalId);
-  const taille = modalTaille||'';
-  const variante = b.variantes.find(v=>v.taille===taille)||b.variantes[0];
-  const pu = variante.fc;
-  const label = b.label+(taille?' ('+taille+')':'');
+  const b=catalogue.find(x=>x.id===modalId);
+  const variante=b.variantes.find(v=>v.k===modalTaille)||b.variantes[0];
+  const taille=variante.taille;
+  const pu=variante.fc;
+  const label=nomComplet(b,variante);
 
-  const ex = panier.find(p=>p.id===modalId && p.taille===taille);
+  const ex=panier.find(p=>p.k===variante.k&&p.pu===pu);
   if(ex){ ex.qte+=qteModal; ex.sous_total=ex.qte*ex.pu; }
-  else   { panier.push({id:modalId,label,taille,pu,qte:qteModal,sous_total:qteModal*pu}); }
+  else   { panier.push({id:modalId,k:variante.k,label,taille,pu,qte:qteModal,sous_total:qteModal*pu}); }
 
   fermerModal();
   renderPanier();
@@ -432,31 +1237,31 @@ function confirmerAjout(){
 //  PANIER
 // ══════════════════════════════════════════════════════
 function renderPanier(){
-  const body  = document.getElementById('panier-body');
-  const tBar  = document.getElementById('panier-total-bar');
-  const tVal  = document.getElementById('panier-total-val');
-  const btnImp= document.getElementById('btn-imprimer');
+  const body=document.getElementById('panier-body');
+  const tBar=document.getElementById('panier-total-bar');
+  const tVal=document.getElementById('panier-total-val');
+  const btnImp=document.getElementById('btn-imprimer');
 
   if(!panier.length){
-    body.innerHTML = '<div class="panier-empty">Aucun article — tapez une boisson ci-dessus.</div>';
+    body.innerHTML='<div class="panier-empty">Aucun article — tapez une boisson ci-dessus.</div>';
     tBar.style.display='none'; btnImp.disabled=true; return;
   }
 
   let total=0, html='<div class="panier-items">';
   panier.forEach((it,i)=>{
-    total += it.sous_total;
-    html += `<div class="panier-item">
-      <span class="pi-label">${it.label}</span>
+    total+=it.sous_total;
+    html+=`<div class="panier-item">
+      <span class="pi-label">${esc(it.label)}</span>
       <span class="pi-qte">×${it.qte}</span>
       <span class="pi-price">${fmtFC(it.sous_total)} FC</span>
       <button class="btn-del" onclick="supprimerItem(${i})">×</button>
     </div>`;
   });
-  html += '</div>';
-  body.innerHTML = html;
-  tBar.style.display = 'flex';
-  tVal.textContent = fmtFC(total)+' FC';
-  btnImp.disabled = false;
+  html+='</div>';
+  body.innerHTML=html;
+  tBar.style.display='flex';
+  tVal.textContent=fmtFC(total)+' FC';
+  btnImp.disabled=false;
 }
 
 function supprimerItem(i){ panier.splice(i,1); renderPanier(); }
@@ -467,51 +1272,46 @@ function viderPanier(){ panier=[]; renderPanier(); }
 // ══════════════════════════════════════════════════════
 function imprimerCommande(){
   if(!panier.length) return;
-  const total   = panier.reduce((s,i)=>s+i.sous_total,0);
-  const cmdNum  = incrCounter();
-  const numStr  = String(cmdNum).padStart(4,'0');
-  const now     = new Date();
-  const dateStr = now.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});
-  const heureStr= now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const total=panier.reduce((s,i)=>s+i.sous_total,0);
+  // Mémoriser le prix d'achat du moment : le bénéfice passé ne bouge plus si les prix changent
+  panier.forEach(it=>{ const t=trouverVariante(it.k); it.pa=t?t.v.pa:null; });
+  const cmdNum=incrCounter();
+  const numStr=String(cmdNum).padStart(4,'0');
+  const now=new Date();
+  const dateStr=now.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});
+  const heureStr=now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 
-  // Sauvegarder localement
-  const cmd = {
-    num: numStr,
-    serveur: serveurActif,
-    date: dateStr,
-    heure: heureStr,
-    ts: now.getTime(),
-    items: JSON.parse(JSON.stringify(panier)),
-    total: total
+  const cmd={
+    num:numStr, serveur:serveurActif, date:dateStr, heure:heureStr,
+    ts:now.getTime(), items:JSON.parse(JSON.stringify(panier)), total
   };
   saveCommande(cmd);
 
-  // Construire le texte du ticket
-  const ticket = buildTicket(cmd);
+  const ticket=buildTicket(cmd);
 
-  // Impression Sunmi ×2
   if(window.SunmiPrint){
     try{
       window.SunmiPrint.printRaw(ticket);
       setTimeout(()=>{ window.SunmiPrint.printRaw(ticket); showToast('✅ 2 tickets imprimés'); }, 700);
-    } catch(e){ fallbackPrint(ticket); }
+    }catch(e){ fallbackPrint(ticket); }
   } else {
     fallbackPrint(ticket);
     showToast('📋 Impression (mode navigateur)');
   }
 
-  // Vider panier
-  panier = [];
+  // ── Déduire du stock ──────────────────────────────
+  deduireStock(JSON.parse(JSON.stringify(panier)));
+
+  panier=[];
   renderPanier();
-  // Mettre à jour le dashboard en arrière-plan
   setTimeout(rafraichirDashboard, 500);
 }
 
 function buildTicket(cmd){
-  const W = 32;
+  const W=32;
   function ctr(s){ const p=Math.max(0,Math.floor((W-s.length)/2)); return ' '.repeat(p)+s; }
   function col(g,d){ const e=Math.max(1,W-g.length-d.length); return g+' '.repeat(e)+d; }
-  const L = '-'.repeat(W);
+  const L='-'.repeat(W);
 
   let t='';
   t+=ctr('TERRASSE KAMO')+'\n';
@@ -522,15 +1322,15 @@ function buildTicket(cmd){
   t+=col('Date:',cmd.date)+'\n';
   t+=L+'\n';
   cmd.items.forEach(it=>{
-    const lbl   = it.label.substring(0,17);
-    const mont  = fmtFC(it.sous_total)+' FC';
-    const qlbl  = lbl+' x'+it.qte;
-    const esp   = Math.max(1,W-qlbl.length-mont.length);
+    // Nom trop long : on raccourcit le nom mais jamais la taille (Grand/Petit)
+    const suf=it.taille?' ('+it.taille+')':'';
+    const lbl=it.label.length<=17?it.label
+      :(it.label.substring(0,it.label.length-suf.length).substring(0,Math.max(4,17-suf.length))+suf).substring(0,17);
+    const mont=fmtFC(it.sous_total)+' FC';
+    const qlbl=lbl+' x'+it.qte;
+    const esp=Math.max(1,W-qlbl.length-mont.length);
     t+=qlbl+' '.repeat(esp)+mont+'\n';
-    if(it.qte>1){
-      const pu = '  '+fmtFC(it.pu)+' FC/u';
-      t+=pu+'\n';
-    }
+    if(it.qte>1) t+='  '+fmtFC(it.pu)+' FC/u\n';
   });
   t+=L+'\n';
   t+=col('TOTAL :',fmtFC(cmd.total)+' FC')+'\n';
@@ -551,24 +1351,23 @@ function fallbackPrint(ticket){
 //  DASHBOARD
 // ══════════════════════════════════════════════════════
 function rafraichirDashboard(){
-  const cmds = getCommandes();
-  const nb   = cmds.length;
-  const tot  = cmds.reduce((s,c)=>s+c.total,0);
+  const cmds=getCommandes();
+  document.getElementById('stat-nb').textContent=cmds.length;
+  document.getElementById('stat-total').textContent=fmtFC(cmds.reduce((s,c)=>s+c.total,0));
 
-  document.getElementById('stat-nb').textContent    = nb;
-  document.getElementById('stat-total').textContent = fmtFC(tot);
+  renderStockDash();
 
-  const list = document.getElementById('hist-list');
+  const list=document.getElementById('hist-list');
   if(!cmds.length){
     list.innerHTML='<div class="empty-state">Aucune commande pour aujourd\'hui.</div>';
     return;
   }
-  list.innerHTML = '';
+  list.innerHTML='';
   [...cmds].reverse().forEach(cmd=>{
     const d=document.createElement('div'); d.className='hist-card';
-    const lignes = cmd.items.map(it=>it.label+' ×'+it.qte+' — '+fmtFC(it.sous_total)+' FC').join('\n');
+    const lignes=cmd.items.map(it=>esc(it.label)+' ×'+it.qte+' — '+fmtFC(it.sous_total)+' FC').join('\n');
     d.innerHTML=`<div class="hist-top">
-      <span class="hist-num">#${cmd.num} · ${cmd.serveur}</span>
+      <span class="hist-num">#${cmd.num} · ${esc(cmd.serveur)}</span>
       <span class="hist-total">${fmtFC(cmd.total)} FC</span>
     </div>
     <div class="hist-meta">${cmd.date} à ${cmd.heure}</div>
@@ -581,59 +1380,188 @@ function rafraichirDashboard(){
 //  PARAMÈTRES — PRIX
 // ══════════════════════════════════════════════════════
 function buildPrixForm(){
-  const list = document.getElementById('prix-list');
-  list.innerHTML = '';
+  const list=document.getElementById('prix-list');
+  list.innerHTML='';
+  if(!catalogue.length) list.innerHTML='<div class="empty-state">Aucune boisson. Ajoutez-en une ci-dessous.</div>';
   catalogue.forEach(b=>{
-    b.variantes.forEach((v,vi)=>{
-      const row = document.createElement('div'); row.className='prix-row';
-      const nom = b.label+(v.taille?' — '+v.taille:'');
-      row.innerHTML=`<span class="prix-nom">${b.emoji} ${nom}</span>
+    const row=document.createElement('div'); row.className='carte';
+    row.innerHTML=`<div class="carte-tete">
+        <span class="nom">${b.emoji} ${esc(b.label)}</span>
+        <button class="btn-ico" aria-label="Modifier ${esc(b.label)}">✏️</button>
+        <button class="btn-ico rouge" aria-label="Supprimer ${esc(b.label)}">🗑️</button>
+      </div>`+b.variantes.map(v=>`<div class="carte-tete">
+        <div style="flex:1;min-width:0"><div class="prix-nom">${esc(v.taille||'Prix de vente')}</div>
+          <div class="petit">${v.pa===null?'Prix d\'achat non renseigné':'Achat '+fmtFC(Math.round(v.pa))+' · bénéfice '+fmtFC(Math.round(v.fc-v.pa))+' / bouteille'}</div></div>
         <div class="prix-input-wrap">
-          <input class="prix-input" type="number" min="0" step="100"
-            id="px_${b.id}_${vi}" value="${v.fc}">
+          <input class="prix-input" type="number" min="0" step="100" id="px_${esc(v.k)}" value="${v.fc}">
           <span class="prix-fc">FC</span>
-        </div>`;
-      list.appendChild(row);
-    });
+        </div></div>`).join('');
+    const btns=row.querySelectorAll('.btn-ico');
+    btns[0].addEventListener('click',()=>ouvrirEditeur(b.id));
+    btns[1].addEventListener('click',()=>supprimerBoisson(b.id));
+    list.appendChild(row);
   });
+}
+
+// Reconstruit la liste sans perdre les prix tapés mais pas encore enregistrés
+function reconstruirePrix(saufId){
+  const tapes={};
+  document.querySelectorAll('#prix-list .prix-input').forEach(i=>{ if(i.value!==i.defaultValue) tapes[i.id]=i.value; });
+  buildPrixForm();
+  const sauf=catalogue.find(b=>b.id===saufId);
+  if(sauf) sauf.variantes.forEach(v=>delete tapes['px_'+v.k]);
+  Object.keys(tapes).forEach(id=>{ const i=document.getElementById(id); if(i) i.value=tapes[id]; });
 }
 
 function sauvegarderPrix(){
   catalogue.forEach(b=>{
-    b.variantes.forEach((v,vi)=>{
-      const inp = document.getElementById('px_'+b.id+'_'+vi);
+    b.variantes.forEach(v=>{
+      const inp=document.getElementById('px_'+v.k);
       if(inp){ const n=parseInt(inp.value); if(!isNaN(n)&&n>=0) v.fc=n; }
     });
   });
-  lsSet('kamo_catalogue', catalogue);
+  if(!lsSet('kamo_catalogue',catalogue)) return;
   buildBoissonsGrid();
+  buildPrixForm();
   showToast('✅ Prix enregistrés');
+}
+
+// ── Ajouter / modifier / supprimer une boisson ────────
+const COULEURS=['1a6e3a','6a1b2e','b71c1c','e65100','5d4037','1565c0','00695c','6a1b9a','37474f'];
+let editId=null, editTailles=[];
+
+function nouvelleCle(){ return 'b'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36); }
+
+function ouvrirEditeur(id){
+  const b=id?catalogue.find(x=>x.id===id):null;
+  editId=id;
+  document.getElementById('edit-titre').textContent=b?'Modifier '+b.label:'Nouvelle boisson';
+  document.getElementById('edit-nom').value=b?b.label:'';
+  const icones=[['🍺','Bière'],['🥤','Sucré'],['💧','Eau'],['🍷','Vin'],['🥃','Alcool']];
+  document.getElementById('edit-emoji').innerHTML=icones.map(i=>`<option value="${i[0]}">${i[0]} ${i[1]}</option>`).join('');
+  document.getElementById('edit-emoji').value=b?b.emoji:'🍺';
+  editTailles=b?b.variantes.map(v=>Object.assign({},v)):[{k:nouvelleCle(),taille:'',fc:'',pa:null,bpc:12}];
+  renderTailles();
+  document.getElementById('modal-edit').classList.add('open');
+}
+function fermerEditeur(){ document.getElementById('modal-edit').classList.remove('open'); }
+
+function renderTailles(){
+  const multi=editTailles.length>1;
+  document.getElementById('edit-tailles').innerHTML=editTailles.map((v,i)=>`<div class="taille-bloc">
+    ${multi?`<div class="carte-tete"><div class="champ" style="flex:1"><label for="et_n${i}">Taille</label>
+        <input type="text" id="et_n${i}" maxlength="10" placeholder="Ex : Grand" value="${esc(v.taille)}"></div>
+      <button class="btn-ico rouge" aria-label="Retirer cette taille" style="align-self:flex-end" onclick="retirerTaille(${i})">🗑️</button></div>`:''}
+    <div class="champs">
+      <div class="champ"><label for="et_v${i}">Prix de vente (FC)</label>
+        <input type="number" inputmode="numeric" min="0" id="et_v${i}" value="${v.fc}"></div>
+      <div class="champ"><label for="et_a${i}">Prix d'achat (FC)</label>
+        <input type="number" inputmode="numeric" min="0" id="et_a${i}" placeholder="?" value="${v.pa===null?'':Math.round(v.pa)}"></div>
+      <div class="champ"><label for="et_c${i}">Bouteilles par casier</label>
+        <input type="number" inputmode="numeric" min="1" id="et_c${i}" value="${v.bpc}"></div>
+    </div></div>`).join('');
+}
+
+function lireTailles(){
+  editTailles.forEach((v,i)=>{
+    const n=document.getElementById('et_n'+i);
+    if(n) v.taille=n.value.trim();
+    const fc=parseInt(document.getElementById('et_v'+i).value);
+    v.fc=isNaN(fc)?'':fc;
+    // Champ prix d'achat inchangé : garder la moyenne exacte, pas l'arrondi affiché
+    const a=document.getElementById('et_a'+i);
+    if(a.value!==a.defaultValue){ const pa=parseFloat(a.value); v.pa=isNaN(pa)||pa<=0?null:pa; v.dernierPa=null; }
+    v.bpc=parseInt(document.getElementById('et_c'+i).value)||0;
+  });
+}
+function ajouterTaille(){
+  lireTailles();
+  editTailles.push({k:nouvelleCle(),taille:'',fc:'',pa:null,bpc:24});
+  renderTailles();
+}
+function retirerTaille(i){
+  lireTailles();
+  editTailles.splice(i,1);
+  if(editTailles.length===1) editTailles[0].taille='';
+  renderTailles();
+}
+
+function enregistrerBoisson(){
+  lireTailles();
+  const nom=document.getElementById('edit-nom').value.trim();
+  if(!nom){ showToast('Saisissez le nom de la boisson'); return; }
+  if(catalogue.some(b=>b.id!==editId&&b.label.toLowerCase()===nom.toLowerCase())){ showToast('Cette boisson existe déjà'); return; }
+  if(editTailles.some(v=>v.fc===''||v.fc<=0)){ showToast('Saisissez le prix de vente'); return; }
+  if(editTailles.some(v=>v.bpc<1)){ showToast('Saisissez les bouteilles par casier'); return; }
+  const noms=editTailles.map(v=>v.taille.toLowerCase());
+  if(noms.length>1&&(noms.some(n=>!n)||new Set(noms).size<noms.length)){ showToast('Donnez un nom différent à chaque taille'); return; }
+
+  const emoji=document.getElementById('edit-emoji').value||'🍺';
+  let b=catalogue.find(x=>x.id===editId);
+  if(b){ b.label=nom; b.emoji=emoji; b.variantes=editTailles; }
+  else {
+    b={id:nouvelleCle(),label:nom,couleur:COULEURS[catalogue.length%COULEURS.length],emoji,variantes:editTailles};
+    catalogue.push(b);
+  }
+  apresChangementCatalogue(b.id);
+  fermerEditeur();
+  showToast('✅ '+nom+' enregistré');
+}
+
+function supprimerBoisson(id){
+  const b=catalogue.find(x=>x.id===id);
+  const st=getStockCourant();
+  const reste=b.variantes.reduce((s,v)=>s+(st.articles[v.k]?st.articles[v.k].restant:0),0);
+  demanderConfirm('Supprimer '+b.label+' ?',
+    (reste?`Il reste ${reste} bouteilles en stock. `:'')+'La boisson disparaîtra de la commande et du stock. Ses anciennes ventes restent comptées dans les bénéfices.',
+    'Supprimer',()=>{
+      catalogue=catalogue.filter(x=>x.id!==id);
+      apresChangementCatalogue(null);
+      showToast('🗑️ '+b.label+' supprimé');
+    });
+}
+
+function apresChangementCatalogue(id){
+  // Garder le prix d'achat de ce qu'on supprime, pour les anciennes ventes du bilan
+  const pas=lsGet('kamo_pa_supprimes',{});
+  lsGet('kamo_catalogue',[]).forEach(b=>b.variantes.forEach(v=>{ if(v.k&&v.pa&&!trouverVariante(v.k)) pas[v.k]=v.pa; }));
+  lsSet('kamo_pa_supprimes',pas);
+  lsSet('kamo_catalogue',catalogue);
+  // Retirer de la commande et du ravitaillement en cours ce qui n'existe plus
+  panier=panier.filter(it=>trouverVariante(it.k));
+  lignesAchat=lignesAchat.filter(l=>trouverVariante(l.key));
+  renderPanier();
+  buildBoissonsGrid();
+  reconstruirePrix(id);
+}
+
+function sauvegarderPin(){
+  const val=document.getElementById('inp-pin').value.trim();
+  if(!/^\d{4}$/.test(val)){ showToast('Le PIN doit avoir exactement 4 chiffres'); return; }
+  lsSet('kamo_pin', val);
+  showToast('🔒 PIN enregistré');
 }
 
 // ══════════════════════════════════════════════════════
 //  EXPORT CSV
 // ══════════════════════════════════════════════════════
 function exporterCSV(){
-  const cmds = getCommandes();
+  const cmds=getCommandes();
   if(!cmds.length){ showToast('Aucune commande à exporter'); return; }
 
-  let csv = 'Date,Heure,Commande,Serveur,Article,Taille,Quantite,Prix_Unitaire,Sous_Total\n';
+  let csv='Date,Heure,Commande,Serveur,Article,Taille,Quantite,Prix_Unitaire,Sous_Total\n';
   cmds.forEach(cmd=>{
     cmd.items.forEach(it=>{
-      csv += [
-        cmd.date, cmd.heure, '#'+cmd.num, cmd.serveur,
-        it.label, it.taille||'', it.qte, it.pu, it.sous_total
+      csv+=[cmd.date,cmd.heure,'#'+cmd.num,cmd.serveur,
+        it.label,it.taille||'',it.qte,it.pu,it.sous_total
       ].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')+'\n';
     });
   });
 
-  const dateStr = new Date().toISOString().slice(0,10);
-  const nom = 'KAMO_'+dateStr+'.csv';
-
-  // Téléchargement
-  const blob = new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'});
-  const url  = URL.createObjectURL(blob);
-  const a    = document.createElement('a');
+  const nom='KAMO_'+new Date().toISOString().slice(0,10)+'.csv';
+  const blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
   a.href=url; a.download=nom; a.click();
   URL.revokeObjectURL(url);
   showToast('📥 Export '+nom);
@@ -643,21 +1571,37 @@ function exporterCSV(){
 //  RESET JOUR
 // ══════════════════════════════════════════════════════
 function reinitialiserJour(){
-  if(!confirm('Effacer toutes les commandes d\'aujourd\'hui ?')) return;
-  lsSet(todayKey(),[]);
-  rafraichirDashboard();
-  showToast('🗑️ Données du jour effacées');
+  demanderConfirm('Effacer les ventes du jour ?',
+    'Toutes les commandes d\'aujourd\'hui seront effacées et ne compteront plus dans le bénéfice du mois.',
+    'Effacer',()=>{
+      lsSet(todayKey(),[]);
+      rafraichirDashboard();
+      showToast('🗑️ Données du jour effacées');
+    });
 }
 
 // ══════════════════════════════════════════════════════
 //  UTILITAIRES
 // ══════════════════════════════════════════════════════
+// confirm() ne s'affiche pas dans l'application Android : on utilise notre propre fenêtre
+function demanderConfirm(titre,texte,bouton,oui){
+  document.getElementById('confirm-titre').textContent=titre;
+  document.getElementById('confirm-texte').textContent=texte;
+  const b=document.getElementById('confirm-oui');
+  b.textContent=bouton;
+  b.onclick=()=>{ fermerConfirm(); oui(); };
+  document.getElementById('modal-confirm').classList.add('open');
+}
+function fermerConfirm(){ document.getElementById('modal-confirm').classList.remove('open'); }
 function fmtFC(n){ return Number(n).toLocaleString('fr-FR'); }
 
-function showToast(msg){
+let toastTimer=null;
+function showToast(msg, duration=2400, type=''){
   const t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2400);
+  t.textContent=msg;
+  t.className='toast show'+(type?' '+type:'');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{ t.className='toast'; }, duration);
 }
 </script>
 </body>
