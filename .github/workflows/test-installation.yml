@@ -1,0 +1,58 @@
+name: Test installation APK
+
+# Installe l'APK sur un Android 11 neuf (version du Sunmi V2s), puis en mise à jour.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Gradle 8.4
+        run: |
+          wget -q "https://services.gradle.org/distributions/gradle-8.4-bin.zip" -O /tmp/gradle.zip
+          unzip -q /tmp/gradle.zip -d /opt
+          echo "/opt/gradle-8.4/bin" >> $GITHUB_PATH
+      - name: Construire les versions
+        env:
+          BASE_REF: ${{ github.base_ref || 'main' }}
+        run: |
+          mkdir /tmp/apk
+          gradle -q assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk /tmp/apk/nouveau.apk
+          for v in precedent:$BASE_REF; do
+            git worktree add -q /tmp/${v%%:*} origin/${v#*:}
+            (cd /tmp/${v%%:*} && gradle -q assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk /tmp/apk/${v%%:*}.apk)
+          done
+      - name: Signature et manifeste
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          for a in nouveau precedent; do
+            echo "== $a"; ls -l /tmp/apk/$a.apk
+            $BT/apksigner verify -v --print-certs /tmp/apk/$a.apk | grep -E "Verif|SHA-256 digest"
+            $BT/aapt dump badging /tmp/apk/$a.apk | grep -E "^package|sdkVersion|targetSdk|uses-permission|debuggable|native"
+            $BT/zipalign -c 4 /tmp/apk/$a.apk && echo "zipalign ok"
+          done
+      - name: Activer KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: default
+          disable-animations: true
+          script: bash .github/test-installation.sh
