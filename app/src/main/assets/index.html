@@ -70,20 +70,22 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
 
 /* ── GRILLE BOISSONS ── */
 .section-lbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:12px 16px 8px}
-.boissons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 12px 12px}
-.boit-btn{border:none;border-radius:var(--r);padding:14px 8px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:transform .1s;width:100%;position:relative;overflow:hidden}
+.boissons-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:0 9px 10px}
+.boit-btn{border:none;border-radius:var(--r);padding:0 0 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:transform .1s;width:100%;position:relative;overflow:hidden}
 .boit-btn:active{transform:scale(.92)}
-.boit-emoji{font-size:1.8rem}
-.boit-nom{font-size:.75rem;font-weight:700;text-align:center;line-height:1.2}
-.boit-prix{font-size:.62rem;opacity:.85}
+.boit-photo{width:100%;height:88px;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:3px;flex-shrink:0}
+.boit-photo img{height:80px;max-width:90%;object-fit:contain}
+.boit-emoji{font-size:2.2rem}
+.boit-nom{font-size:.72rem;font-weight:700;text-align:center;line-height:1.2;max-width:100%;padding:0 3px;overflow-wrap:anywhere}
+.boit-prix{font-size:.58rem;opacity:.9;padding:0 2px}
 /* Badge stock sur bouton */
-.stock-badge{position:absolute;top:5px;right:5px;border-radius:99px;padding:2px 6px;font-size:.62rem;font-weight:800;min-width:22px;text-align:center;line-height:1.4}
-.stock-badge.ok{background:rgba(0,0,0,.25);color:#fff}
-.stock-badge.low{background:#fff3e0;color:#e65100}
-.stock-badge.empty{background:#ffebee;color:#b71c1c}
+.stock-badge{position:absolute;top:3px;right:3px;box-shadow:0 0 0 1.5px #fff;border-radius:99px;padding:2px 6px;font-size:.62rem;font-weight:800;min-width:22px;text-align:center;line-height:1.4}
+.stock-badge.ok{background:#37474f;color:#fff}
+.stock-badge.low{background:#ffb74d;color:#5d2500}
+.stock-badge.empty{background:#b71c1c;color:#fff}
 /* Overlay rupture */
-.rupture-overlay{position:absolute;inset:0;background:rgba(183,28,28,.55);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;pointer-events:none}
-.rupture-label{color:#fff;font-size:.65rem;font-weight:800;letter-spacing:.06em;background:var(--rupture);padding:2px 8px;border-radius:99px}
+.rupture-overlay{position:absolute;inset:0;background:rgba(183,28,28,.55);display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;pointer-events:none}
+.rupture-label{color:#fff;font-size:.6rem;line-height:1.2;font-weight:800;letter-spacing:.06em;background:var(--rupture);padding:1px 8px;border-radius:99px}
 
 /* ── PANIER ── */
 .panier-wrap{background:var(--surface);border-top:2px solid var(--primary)}
@@ -102,7 +104,8 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
 .panier-total-val{font-size:1.15rem}
 .btn-imprimer{width:100%;padding:18px;background:var(--gold);color:var(--primary);border:none;font-size:1.05rem;font-weight:800;cursor:pointer}
 .btn-imprimer:active{opacity:.85}
-.btn-imprimer:disabled{opacity:.35;cursor:not-allowed}
+/* Couleur pleine : la barre passe au-dessus des boissons, rien ne doit se voir au travers */
+.btn-imprimer:disabled{background:#ead5a0;color:#8d8463;cursor:not-allowed}
 
 /* ── DASHBOARD ── */
 .dashboard{padding:16px;display:flex;flex-direction:column;gap:14px}
@@ -1227,6 +1230,15 @@ function switchTab(id,btn){
 // ══════════════════════════════════════════════════════
 //  GRILLE BOISSONS (avec badges stock)
 // ══════════════════════════════════════════════════════
+// Photos livrées avec l'application, retrouvées par le nom de la boisson : une boisson
+// ajoutée ou renommée dans Réglages prend la bonne photo, les autres gardent leur icône.
+const PHOTOS={nkoy:'nkoy',nkoyi:'nkoy',heineken:'heineken',beaufort:'beaufort',mutzig:'mutzig',
+  turboking:'turboking',tembo:'tembo',coca:'coca',cocacola:'coca',fanta:'fanta',sprite:'sprite',vitalo:'vitalo'};
+function photoBoisson(b){
+  const nom=b.label.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
+  return Object.prototype.hasOwnProperty.call(PHOTOS,nom)?'bouteilles/'+PHOTOS[nom]+'.png':null;
+}
+
 function buildBoissonsGrid(){
   const grid=document.getElementById('boissons-grid');
   grid.innerHTML='';
@@ -1239,6 +1251,7 @@ function buildBoissonsGrid(){
     const btn=document.createElement('button');
     btn.className='boit-btn';
     btn.style.background='#'+b.couleur;
+    const photo=photoBoisson(b);
 
     // Badge et overlay remplis par updateStockBadges
     const badgeHtml=`<span class="stock-badge ok" id="badge_${b.id}" style="display:none"></span>`;
@@ -1246,7 +1259,7 @@ function buildBoissonsGrid(){
         <span class="rupture-label">RUPTURE</span></div>`;
 
     btn.innerHTML=`${badgeHtml}
-      <span class="boit-emoji">${b.emoji}</span>
+      <span class="boit-photo">${photo?`<img src="${photo}" alt="">`:`<span class="boit-emoji">${b.emoji}</span>`}</span>
       <span class="boit-nom">${esc(b.label)}</span>
       <span class="boit-prix">${prixStr} FC</span>
       ${overlayHtml}`;

@@ -11,8 +11,8 @@ android {
         applicationId "com.kapdatalabs.kamo"
         minSdk 22
         targetSdk 34
-        versionCode 3
-        versionName "1.2.0"
+        versionCode 4
+        versionName "1.3.0"
     }
 
     // Signature fixe : sans elle, chaque build GitHub a une clé différente et Android
