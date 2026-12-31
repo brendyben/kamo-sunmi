@@ -150,10 +150,6 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
 .pin-row{background:var(--surface);border-radius:var(--r);padding:12px 14px;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pin-inp{width:100px;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:1.1rem;font-weight:700;text-align:center;color:var(--primary);letter-spacing:.2em}
 
-/* ── BOUTON RAVITAILLEMENT FLOTTANT ── */
-.btn-ravit{position:fixed;bottom:24px;right:16px;width:52px;height:52px;background:var(--primary);color:#fff;border:none;border-radius:50%;font-size:1.4rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:300;display:none;align-items:center;justify-content:center}
-.btn-ravit.show{display:flex}
-
 /* ── MODAL ── */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:flex-end;justify-content:center}
 .modal-overlay.open{display:flex}
@@ -184,8 +180,8 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
 .btn-annuler{width:100%;margin-top:10px;padding:12px;background:none;color:var(--muted);border:1.5px solid var(--border);border-radius:var(--r);font-size:.9rem;cursor:pointer}
 
 /* ── ACHATS / BÉNÉFICES ── */
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e9e2d5;border-radius:var(--r);padding:4px}
-.seg button{padding:11px 4px;border:none;border-radius:11px;background:none;font-size:.82rem;font-weight:700;color:var(--muted)}
+.seg{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;background:#e9e2d5;border-radius:var(--r);padding:4px}
+.seg button{padding:11px 4px;border:none;border-radius:11px;background:none;font-size:.74rem;font-weight:700;color:var(--muted)}
 .seg button.active{background:var(--surface);color:var(--primary);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .carte{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px}
 .champs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -207,6 +203,10 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
 .avis{background:#fff8e1;border-left:4px solid var(--gold);padding:10px 12px;font-size:.78rem;color:#5d4037;line-height:1.45}
 .modal-haute{max-height:88vh;overflow-y:auto}
 .taille-bloc{border:1px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px}
+
+.barre-bas{position:sticky;bottom:0;z-index:50}
+.btn-cloture{padding:15px;background:var(--gold);color:var(--primary);border:none;border-radius:var(--r);font-size:.95rem;font-weight:800;width:100%}
+.hist-card.annulee .hist-num,.hist-card.annulee .hist-total,.hist-card.annulee .hist-lines{text-decoration:line-through;opacity:.55}
 
 /* ── TOAST ── */
 .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);background:#222;color:#fff;padding:12px 24px;border-radius:99px;font-size:.88rem;font-weight:600;z-index:999;transition:transform .28s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;pointer-events:none;max-width:90vw}
@@ -292,6 +292,9 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
       <div id="panier-body">
         <div class="panier-empty">Aucun article — tapez une boisson ci-dessus.</div>
       </div>
+    </div>
+    <!-- Total et Imprimer restent visibles, même avec beaucoup de boissons -->
+    <div class="barre-bas">
       <div id="panier-total-bar" class="panier-total-bar" style="display:none">
         <span>TOTAL</span>
         <span class="panier-total-val" id="panier-total-val">0 FC</span>
@@ -315,9 +318,12 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
           <div class="stat-lbl">💰 Total FC aujourd'hui</div>
         </div>
       </div>
+      <div id="cloture-etat"></div>
+      <button class="btn-cloture" onclick="ouvrirCloture()">🌙 Clôturer la journée</button>
+      <div id="serveurs-jour"></div>
       <!-- Section stock -->
       <div id="stock-dash-wrap"></div>
-      <div class="hist-title">Dernières commandes</div>
+      <div class="hist-title">Commandes de la journée</div>
       <div id="hist-list" class="hist-list"></div>
     </div>
   </div>
@@ -327,7 +333,8 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
     <div class="params">
       <div class="seg">
         <button id="seg-ravit" class="active" onclick="voirAchats('ravit')">Ravitaillement</button>
-        <button id="seg-bilan" onclick="voirAchats('bilan')">Bénéfices</button>
+        <button id="seg-bilan" onclick="voirAchats('bilan')">🔒 Bénéfices</button>
+        <button id="seg-clotures" onclick="voirAchats('clotures')">🔒 Clôtures</button>
       </div>
       <div id="vue-ravit" class="params" style="padding:0">
         <div class="carte">
@@ -351,10 +358,11 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
         <div id="ach-histo" class="hist-list"></div>
       </div>
       <div id="vue-bilan" class="params" style="padding:0;display:none"></div>
+      <div id="vue-clotures" class="params" style="padding:0;display:none"></div>
     </div>
   </div>
 
-  <!-- ─ TAB RÉGLAGES (gérant) ─ -->
+  <!-- ─ TAB RÉGLAGES (propriétaire) ─ -->
   <div id="tab-params" class="tab-pane">
     <div class="params">
       <h2>Boissons et prix de vente</h2>
@@ -368,19 +376,18 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
         <input class="pin-inp" type="tel" inputmode="numeric" id="inp-pin" maxlength="4" placeholder="1234">
       </div>
       <button class="btn-save-params" onclick="sauvegarderPin()" style="background:var(--accent)">
-        🔒 Enregistrer le PIN
+        🔒 Enregistrer le code gérant
       </button>
+      <button class="btn-2nd" onclick="creerPinProprio(()=>{})">🔑 Changer le code propriétaire</button>
+      <div class="petit">Le gérant peut ravitailler, annuler une commande et clôturer. Le propriétaire seul voit les bénéfices et les clôtures, et change les prix, les boissons et les codes.</div>
       <hr class="sep">
       <h2>Données</h2>
       <button class="btn-export" onclick="exporterCSV()">📤 Exporter CSV du jour</button>
-      <button class="btn-reset-day" onclick="reinitialiserJour()">🗑️ Effacer données du jour</button>
+      <button class="btn-reset-day" onclick="reinitialiserJour()">🚫 Annuler toutes les ventes du jour</button>
     </div>
   </div>
 
 </div><!-- /screen-main -->
-
-<!-- BOUTON RAVITAILLEMENT FLOTTANT -->
-<button class="btn-ravit" id="btn-ravit" onclick="ouvrirRavit()">📦</button>
 
 <!-- MODAL QUANTITÉ / TAILLE -->
 <div class="modal-overlay" id="modal-overlay" onclick="fermerModal(event)">
@@ -401,7 +408,8 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
   <div class="modal-sheet" onclick="event.stopPropagation()">
     <!-- ÉTAPE 1 : PIN -->
     <div id="ravit-pin-step">
-      <div class="modal-titre">🔒 Code gérant</div>
+      <div class="modal-titre" id="pin-titre" style="margin-bottom:8px"></div>
+      <p class="petit" id="pin-aide" style="text-align:center;margin-bottom:12px"></p>
       <div class="pin-display" id="pin-display">_ _ _ _</div>
       <div class="pin-pad" id="pin-pad"></div>
       <button class="btn-annuler" onclick="fermerRavit()">Annuler</button>
@@ -423,6 +431,42 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI
     <button class="btn-2nd" style="margin-bottom:12px" onclick="ajouterTaille()">+ Ajouter une taille</button>
     <button class="btn-confirmer" onclick="enregistrerBoisson()">💾 Enregistrer</button>
     <button class="btn-annuler" onclick="fermerEditeur()">Annuler</button>
+  </div>
+</div>
+
+<!-- MODAL ANNULATION -->
+<div class="modal-overlay" id="modal-annul">
+  <div class="modal-sheet modal-haute">
+    <div class="modal-titre" id="annul-titre"></div>
+    <p class="petit" style="margin-bottom:12px;text-align:center">Pourquoi ? Le motif apparaîtra sur la clôture du propriétaire.</p>
+    <div id="annul-motifs"></div>
+    <div class="champ" style="margin:4px 0 10px"><label for="annul-autre">Autre motif</label>
+      <input type="text" id="annul-autre" maxlength="40" autocomplete="off"></div>
+    <button class="btn-confirmer" onclick="choisirMotif(document.getElementById('annul-autre').value)">Valider cet autre motif</button>
+    <button class="btn-annuler" onclick="fermerAnnulation()">Ne pas annuler la commande</button>
+  </div>
+</div>
+
+<!-- MODAL CLÔTURE -->
+<div class="modal-overlay" id="modal-cloture">
+  <div class="modal-sheet modal-haute">
+    <div class="modal-titre">🌙 Clôture de la journée</div>
+    <h2 class="hist-title" style="margin-bottom:8px">1. Argent</h2>
+    <div class="champs" style="margin-bottom:10px">
+      <div class="champ"><label for="clo-argent">Argent compté (FC)</label>
+        <input type="number" inputmode="numeric" min="0" id="clo-argent"></div>
+      <div class="champ"><label for="clo-fond">Fond de caisse du matin</label>
+        <input type="number" inputmode="numeric" min="0" id="clo-fond"></div>
+      <div class="champ"><label for="clo-sorties">Dépenses payées</label>
+        <input type="number" inputmode="numeric" min="0" id="clo-sorties"></div>
+    </div>
+    <p class="petit" style="margin-bottom:16px">Comptez tout l'argent de la caisse, fond de caisse compris.</p>
+    <h2 class="hist-title" style="margin-bottom:8px">2. Bouteilles pleines comptées</h2>
+    <div id="clo-stock"></div>
+    <div class="champ" style="margin:14px 0"><label for="clo-rem">Remarque (casse, boisson offerte, dépense…)</label>
+      <input type="text" id="clo-rem" maxlength="120" autocomplete="off"></div>
+    <button class="btn-confirmer" onclick="validerCloture()">✅ Valider et imprimer</button>
+    <button class="btn-annuler" onclick="fermerCloture()">Annuler</button>
   </div>
 </div>
 
@@ -500,10 +544,17 @@ let modalTaille = null;
 let qteModal = 1;
 
 // PIN courant
-function getPin(){ return lsGet('kamo_pin','1234'); }
+function getPin(){ const p=String(lsGet('kamo_pin','1234')); return /^\d{4}$/.test(p)?p:'1234'; }
+function getPinProprio(){ return lsGet('kamo_pin_proprio',null); }
 
 // Clé du jour
-function todayKey(){ return 'kamo_cmds_'+new Date().toISOString().slice(0,10); }
+// Journée de travail, à l'heure du terminal : une vente à 2 h du matin compte pour la veille
+const HEURE_NOUVEAU_JOUR=6;
+function todayDateStr(){
+  const d=new Date(); d.setHours(d.getHours()-HEURE_NOUVEAU_JOUR);
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function todayKey(){ return 'kamo_cmds_'+todayDateStr(); }
 function getCommandes(){ return lsGet(todayKey(),[]); }
 function saveCommande(cmd){ const cmds=getCommandes(); cmds.push(cmd); lsSet(todayKey(),cmds); }
 function getCounter(){ return lsGet('kamo_counter',0); }
@@ -516,7 +567,6 @@ const SEUIL_ALERTE = 10;
 
 // Clé stock : 'kamo_stock_YYYY-MM-DD'
 function stockDateKey(dateStr){ return 'kamo_stock_'+dateStr; }
-function todayDateStr(){ return new Date().toISOString().slice(0,10); }
 function getStockData(){ return lsGet(stockDateKey(todayDateStr()), null); }
 function saveStockData(data){ return lsSet(stockDateKey(todayDateStr()), data); }
 // Dernier stock connu avant aujourd'hui (même si la terrasse a été fermée plusieurs jours)
@@ -556,6 +606,17 @@ function getAllArticles(){
     });
   });
   return list;
+}
+
+// Bouteilles vendues aujourd'hui, commandes annulées exclues
+function venduJour(k){
+  let n=0;
+  getCommandes().forEach(c=>{ if(!c.annulee) c.items.forEach(it=>{ if((it.k||articleKey(it.id,it.taille))===k) n+=it.qte; }); });
+  return n;
+}
+// Début du suivi en cours de journée : initial tel que initial - ventes du jour = restant
+function suivreArticle(stock,k,label,emoji,restant){
+  return stock.articles[k]={label,emoji,initial:restant+venduJour(k),restant};
 }
 
 // Vérifier si l'inventaire d'aujourd'hui a été saisi
@@ -618,25 +679,21 @@ function updateStockTotal(key, hierRestant){
 }
 
 function confirmerInventaire(){
-  const avant=getStockData();
-  const hier=avant || getDernierStock();
-  const articles=getAllArticles();
-  const data={ initialise:true, articles:{}, ravitaillements:(avant&&avant.ravitaillements)||[] };
-
-  articles.forEach(art=>{
-    const hierRestant = hier && hier.articles[art.key] !== undefined
-      ? hier.articles[art.key].restant : 0;
-    const inp=document.getElementById('liv_'+art.key);
-    const livraison=parseInt((inp&&inp.value)||0)||0;
-    const total=hierRestant+livraison;
-    data.articles[art.key]={
-      label: art.label,
-      emoji: art.emoji,
-      initial: total,
-      restant: total
-    };
+  const liv={};
+  let total=0;
+  getAllArticles().forEach(a=>{ const n=parseInt(document.getElementById('liv_'+a.key).value)||0; if(n>0){ liv[a.key]=n; total+=n; } });
+  // Ajouter des bouteilles au stock demande le code gérant
+  if(total) avecPin(1,()=>enregistrerInventaire(liv)); else enregistrerInventaire(liv);
+}
+function enregistrerInventaire(liv){
+  const data=getStockCourant();
+  const heure=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  data.initialise=true;
+  getAllArticles().forEach(a=>{
+    const art=data.articles[a.key]||suivreArticle(data,a.key,a.label,a.emoji,0), n=liv[a.key]||0;
+    art.initial+=n; art.restant+=n;
+    if(n) data.ravitaillements.push({heure,key:a.key,label:a.label,qte:n,ouverture:true});
   });
-
   saveStockData(data);
   ouvrirMainDepuisStock();
 }
@@ -648,7 +705,6 @@ function passerInventaire(){
 function ouvrirMainDepuisStock(){
   document.getElementById('screen-stock').style.display='none';
   document.getElementById('screen-main').style.display='block';
-  document.getElementById('btn-ravit').classList.add('show');
   buildBoissonsGrid();
   rafraichirDashboard();
 }
@@ -661,11 +717,11 @@ function deduireStock(panierItems){
   panierItems.forEach(it=>{
     const key=it.k||articleKey(it.id, it.taille);
     if(data.articles[key]!==undefined){
-      data.articles[key].restant=Math.max(0, data.articles[key].restant - it.qte);
+      data.articles[key].restant-=it.qte;   // peut passer sous 0 : une vente au-delà du stock doit se voir
       const restant=data.articles[key].restant;
       const label=data.articles[key].label;
-      if(restant===0){
-        alertes.push({type:'alert', msg:'🚨 RUPTURE : '+label+' épuisé !'});
+      if(restant<=0){
+        alertes.push({type:'alert', msg:restant<0?'🚨 '+label+' : '+(-restant)+' vendues de plus que le stock':'🚨 RUPTURE : '+label+' épuisé !'});
       } else if(restant<=SEUIL_ALERTE){
         alertes.push({type:'warn', msg:'⚠️ Stock bas : '+label+' — '+restant+' restants'});
       }
@@ -695,8 +751,8 @@ function updateStockBadges(){
     const total=restes.reduce((s,n)=>s+n,0);
     el.style.display='';
     el.textContent=total;
-    el.className='stock-badge '+(total===0?'empty':restes.some(n=>n<=SEUIL_ALERTE)?'low':'ok');
-    overlay.style.display=total===0?'flex':'none';
+    el.className='stock-badge '+(total<=0?'empty':restes.some(n=>n<=SEUIL_ALERTE)?'low':'ok');
+    overlay.style.display=total<=0?'flex':'none';
   });
 }
 
@@ -713,9 +769,9 @@ function renderStockDash(){
 
   suivis.forEach(a=>{
     const art=data.articles[a.key];
-    const pct = art.initial>0 ? Math.round(art.restant/art.initial*100) : 0;
-    const cls = art.restant===0?'empty': art.restant<=SEUIL_ALERTE?'low':'ok';
-    const barColor = art.restant===0?'var(--rupture)': art.restant<=SEUIL_ALERTE?'var(--warn)':'var(--ok)';
+    const pct = art.initial>0&&art.restant>0 ? Math.min(100,Math.round(art.restant/art.initial*100)) : 0;
+    const cls = art.restant<=0?'empty': art.restant<=SEUIL_ALERTE?'low':'ok';
+    const barColor = art.restant<=0?'var(--rupture)': art.restant<=SEUIL_ALERTE?'var(--warn)':'var(--ok)';
     html+=`<div class="stock-dash-row">
       <span>${a.emoji}</span>
       <span class="stock-dash-nom">${esc(a.label)}</span>
@@ -731,7 +787,7 @@ function renderStockDash(){
     html+=`<div class="stock-dash-row" style="background:#f9fbe7;flex-direction:column;align-items:flex-start;gap:4px">
       <span style="font-size:.7rem;font-weight:700;color:var(--muted)">RAVITAILLEMENTS DU JOUR</span>`;
     data.ravitaillements.forEach(r=>{
-      html+=`<span style="font-size:.75rem">• ${r.heure} — ${esc(r.label)} +${r.qte}</span>`;
+      html+=`<span style="font-size:.75rem">• ${r.heure} — ${esc(r.label)} ${r.qte>0?'+':''}${r.qte}</span>`;
     });
     html+=`</div>`;
   }
@@ -741,11 +797,11 @@ function renderStockDash(){
 }
 
 // ══════════════════════════════════════════════════════
-//  CODE GÉRANT (PIN) — protège Achats et Réglages
+//  CODES : niveau 1 = gérant, niveau 2 = propriétaire (qui peut tout)
 // ══════════════════════════════════════════════════════
 let pinSaisi='';
-let adminOK=false;      // vrai après le bon PIN, jusqu'au retour à la Commande
-let apresPin=null;
+let role=0;             // niveau ouvert, remis à 0 au retour à Commande ou Journée
+let niveauPin=1, apresPin=null, creationPin=null;
 
 function buildPinPad(){
   const pad=document.getElementById('pin-pad');
@@ -762,49 +818,89 @@ function buildPinPad(){
 function presserPinKey(k){
   if(k==='DEL'){ pinSaisi=pinSaisi.slice(0,-1); }
   else if(k==='OK'){ verifierPin(); return; }
-  else if(pinSaisi.length<String(getPin()).length){ pinSaisi+=String(k); }
+  else if(pinSaisi.length<4){ pinSaisi+=String(k); }
   majAffichagePin();
-  if(pinSaisi.length===String(getPin()).length) setTimeout(verifierPin, 200);
+  if(pinSaisi.length===4) setTimeout(verifierPin, 200);
 }
 
 function majAffichagePin(){
-  const stars='●'.repeat(pinSaisi.length)+'_'.repeat(Math.max(0,String(getPin()).length-pinSaisi.length));
+  const stars='●'.repeat(pinSaisi.length)+'_'.repeat(Math.max(0,4-pinSaisi.length));
   document.getElementById('pin-display').textContent=stars.split('').join(' ');
 }
 
-function verifierPin(){
-  if(!pinSaisi || !apresPin) return;
-  if(pinSaisi===String(getPin())){
-    const suite=apresPin;
-    adminOK=true;
-    fermerRavit();
-    suite();
-  } else {
-    showToast('❌ Code incorrect', 2000, 'alert');
-    pinSaisi='';
-    majAffichagePin();
-  }
+function refuserPin(msg){
+  showToast('❌ '+msg, 2500, 'alert');
+  pinSaisi='';
+  majAffichagePin();
 }
-
-function demanderPin(suite){
-  if(adminOK){ suite(); return; }
-  apresPin=suite;
+function titrePin(titre,aide){
+  document.getElementById('pin-titre').textContent=titre;
+  document.getElementById('pin-aide').textContent=aide||'';
+}
+function ouvrirPad(){
   pinSaisi='';
   buildPinPad();
   majAffichagePin();
   document.getElementById('modal-ravit').classList.add('open');
 }
 
-// Bouton 📦 : ouvre directement la saisie d'un ravitaillement
-function ouvrirRavit(){
-  voirAchats('ravit');
-  switchTab('achats',document.getElementById('tabbtn-achats'));
+function verifierPin(){
+  if(!pinSaisi) return;
+  if(creationPin){ suiteCreationPin(); return; }
+  if(!apresPin) return;
+  const proprio=getPinProprio()!==null&&pinSaisi===getPinProprio();
+  if(proprio || (niveauPin===1&&pinSaisi===getPin())){
+    const suite=apresPin;
+    role=proprio?2:1;
+    fermerRavit();
+    suite();
+  } else refuserPin(niveauPin===2&&pinSaisi===getPin()?'Réservé au propriétaire':'Code incorrect');
+}
+
+function demanderPin(niveau,suite){
+  if(role>=niveau){ suite(); return; }
+  if(niveau===2&&getPinProprio()===null){ creerPinProprio(()=>{ role=2; suite(); }); return; }
+  niveauPin=niveau; apresPin=suite; creationPin=null;
+  titrePin(niveau===2?'🔑 Code propriétaire':'🔒 Code gérant');
+  ouvrirPad();
+}
+// Pour une seule action : on redemande toujours le code, et rien ne reste ouvert après
+function avecPin(niveau,action){
+  role=0;
+  demanderPin(niveau,()=>{ const par=role===2?'Propriétaire':'Gérant'; role=0; action(par); });
+}
+
+function creerPinProprio(suite){
+  apresPin=null;
+  creationPin={premier:null,suite};
+  titrePin('🔑 Nouveau code propriétaire','Choisissez 4 chiffres que le gérant ne connaît pas. Notez-les : un code oublié ne peut pas être retrouvé.');
+  ouvrirPad();
+}
+function suiteCreationPin(){
+  if(pinSaisi.length!==4) return;
+  if(pinSaisi===getPin()){ refuserPin('Il doit être différent du code gérant'); return; }
+  if(creationPin.premier===null){
+    creationPin.premier=pinSaisi;
+    titrePin('🔑 Tapez-le une deuxième fois');
+    pinSaisi=''; majAffichagePin();
+    return;
+  }
+  if(pinSaisi!==creationPin.premier){
+    creationPin.premier=null;
+    titrePin('🔑 Nouveau code propriétaire','Les deux codes étaient différents. Recommencez.');
+    refuserPin('Codes différents'); return;
+  }
+  const suite=creationPin.suite;
+  if(!lsSet('kamo_pin_proprio',pinSaisi)) return;
+  fermerRavit();
+  showToast('🔑 Code propriétaire enregistré');
+  suite();
 }
 
 function fermerRavit(e){
   if(!e || e.target===document.getElementById('modal-ravit')){
     document.getElementById('modal-ravit').classList.remove('open');
-    pinSaisi=''; apresPin=null;
+    pinSaisi=''; apresPin=null; creationPin=null;
   }
 }
 
@@ -823,11 +919,13 @@ function gainHtml(nom,n,cls){
 }
 
 function voirAchats(vue){
-  ['ravit','bilan'].forEach(v=>{
+  if(vue!=='ravit'&&role<2){ demanderPin(2,()=>voirAchats(vue)); return; }
+  ['ravit','bilan','clotures'].forEach(v=>{
     document.getElementById('seg-'+v).classList.toggle('active',v===vue);
     document.getElementById('vue-'+v).style.display = v===vue ? 'flex' : 'none';
   });
   if(vue==='bilan') renderBilan();
+  if(vue==='clotures') renderClotures();
 }
 
 function rafraichirAchats(){
@@ -838,7 +936,7 @@ function rafraichirAchats(){
   if(sel.value!==avant || !document.getElementById('ach-bpc').value) choisirArticleAchat(); else apercuAchat();
   renderListeAchat();
   renderHistoAchats();
-  renderBilan();
+  if(role===2){ renderBilan(); renderClotures(); }
 }
 
 function choisirArticleAchat(){
@@ -920,7 +1018,7 @@ function validerAchat(){
   const id=now.getTime();
   lignesAchat.forEach(l=>{
     const t=trouverVariante(l.key); if(!t) return;
-    const art=stock.articles[l.key]||(stock.articles[l.key]={initial:0,restant:0});
+    const art=stock.articles[l.key]||suivreArticle(stock,l.key,l.label,t.b.emoji,0);
     art.label=l.label; art.emoji=t.b.emoji;
     // Prix d'achat moyen : les bouteilles encore en stock gardent leur ancien prix
     l.paAvant=t.v.pa; l.dernierAvant=t.v.dernierPa||null;
@@ -947,31 +1045,35 @@ function renderHistoAchats(){
   const el=document.getElementById('ach-histo');
   const achats=getAchats().slice(-20).reverse();
   if(!achats.length){ el.innerHTML='<div class="empty-state">Aucun ravitaillement enregistré.</div>'; return; }
-  el.innerHTML=achats.map(a=>`<div class="hist-card">
+  el.innerHTML=achats.map(a=>`<div class="hist-card${a.annule?' annulee':''}">
     <div class="hist-top"><span class="hist-num">${esc(a.date)} à ${esc(a.heure)}</span>
       <span class="hist-total">${fmtR(a.total)} FC</span></div>
     ${a.lignes.map(l=>`<div class="hist-lines">${esc(l.label)} : ${detailLigne(l)} à ${fmtR(l.pa)} FC</div>`).join('')}
-    <button class="btn-danger-sm" style="margin-top:8px" onclick="annulerAchat(${a.id})">Annuler cet achat</button>
+    ${a.annule?`<div class="hist-meta perte">Annulé le ${esc(a.annule)}</div>`:`<button class="btn-danger-sm" style="margin-top:8px" onclick="annulerAchat(${a.id})">Annuler cet achat</button>`}
   </div>`).join('');
 }
 
 function annulerAchat(id){
-  const a=getAchats().find(x=>x.id===id); if(!a) return;
+  const a=getAchats().find(x=>x.id===id); if(!a||a.annule) return;
   demanderConfirm('Annuler cet achat ?',
-    `L'achat du ${a.date} (${fmtR(a.total)} FC) sera supprimé et ses bouteilles seront retirées du stock.`,
+    `L'achat du ${a.date} (${fmtR(a.total)} FC) sera barré et ses bouteilles seront retirées du stock.`,
     'Oui, annuler l\'achat',()=>{
+      const now=new Date(), heure=now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
       const stock=getStockCourant();
       [...a.lignes].reverse().forEach(l=>{
         const art=stock.articles[l.key];
-        if(art){ art.restant=Math.max(0,art.restant-l.qte); art.initial=Math.max(art.restant,art.initial-l.qte); }
+        if(art){
+          art.restant-=l.qte; art.initial-=l.qte;
+          stock.ravitaillements.push({achat:id,heure,key:l.key,label:l.label,qte:-l.qte});
+        }
         const t=trouverVariante(l.key);
         // Remettre l'ancien prix d'achat, sauf s'il a changé depuis
         if(t && t.v.pa===l.paApres){ t.v.pa=l.paAvant; t.v.dernierPa=l.dernierAvant; }
       });
-      stock.ravitaillements=stock.ravitaillements.filter(r=>r.achat!==id);
       saveStockData(stock);
       lsSet('kamo_catalogue',catalogue);
-      lsSet('kamo_achats',getAchats().filter(x=>x.id!==id));
+      // L'achat reste visible, barré : rien ne disparaît sans trace
+      lsSet('kamo_achats',getAchats().map(x=>x.id===id?Object.assign(x,{annule:now.toLocaleDateString('fr-FR')+' à '+heure}):x));
       buildBoissonsGrid();
       rafraichirAchats();
       showToast('Achat annulé');
@@ -988,10 +1090,10 @@ function calculerBilan(mois){
       par[k]={label:t?nomComplet(t.b,t.v):label, achQte:0,achTot:0,venQte:0,ca:0,gain:0,sansPa:0}; }
     return par[k];
   };
-  getAchats().filter(a=>a.jour.slice(0,7)===mois).forEach(a=>a.lignes.forEach(l=>{
+  getAchats().filter(a=>!a.annule&&a.jour.slice(0,7)===mois).forEach(a=>a.lignes.forEach(l=>{
     const p=ligne(l.key,l.label); p.achQte+=l.qte; p.achTot+=l.total;
   }));
-  lsKeys('kamo_cmds_'+mois).forEach(c=>lsGet(c,[]).forEach(cmd=>cmd.items.forEach(it=>{
+  lsKeys('kamo_cmds_'+mois).forEach(c=>lsGet(c,[]).filter(cmd=>!cmd.annulee).forEach(cmd=>cmd.items.forEach(it=>{
     const k=it.k||articleKey(it.id,it.taille), p=ligne(k,it.label);
     p.venQte+=it.qte; p.ca+=it.sous_total;
     // Vente faite avant de connaître le prix d'achat : on prend le prix d'achat actuel
@@ -1007,7 +1109,7 @@ function calculerBilan(mois){
 function calculerStockValeur(){
   const st=getStockCourant(), r={qte:0,achat:0,vente:0,sansPa:0};
   catalogue.forEach(b=>b.variantes.forEach(v=>{
-    const a=st.articles[v.k]; if(!a||!a.restant) return;
+    const a=st.articles[v.k]; if(!a||a.restant<=0) return;
     if(v.pa===null){ r.sansPa+=a.restant; return; }
     r.qte+=a.restant; r.achat+=a.restant*v.pa; r.vente+=a.restant*v.fc;
   }));
@@ -1018,20 +1120,14 @@ function changerMois(d){
   const [a,m]=moisBilan.split('-').map(Number);
   const n=a*12+m-1+d;
   moisBilan=Math.floor(n/12)+'-'+String(n%12+1).padStart(2,'0');
-  renderBilan();
+  renderBilan(); renderClotures();
 }
 
 function renderBilan(){
   const actuel=todayDateStr().slice(0,7);
   if(!moisBilan) moisBilan=actuel;
   const b=calculerBilan(moisBilan), s=calculerStockValeur();
-  const [a,m]=moisBilan.split('-').map(Number);
-  const nom=new Date(a,m-1,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
-  let h=`<div class="mois-nav">
-      <button class="btn-ico" aria-label="Mois précédent" onclick="changerMois(-1)">‹</button>
-      <span class="nom">${nom}</span>
-      <button class="btn-ico" aria-label="Mois suivant" onclick="changerMois(1)" ${moisBilan>=actuel?'disabled style="opacity:.3"':''}>›</button>
-    </div>
+  let h=navMoisHtml()+`
     <div class="carte">
       <div class="stat-lbl" style="margin:0">Bénéfice du mois</div>
       <div class="stat-val ${b.gain<0?'perte':'gain'}" id="bilan-gain" style="font-size:1.8rem">${fmtR(b.gain)} FC</div>
@@ -1099,7 +1195,6 @@ function activerServeur(nom){
   } else {
     document.getElementById('screen-start').style.display='none';
     document.getElementById('screen-main').style.display='block';
-    document.getElementById('btn-ravit').classList.add('show');
     buildBoissonsGrid();
     rafraichirDashboard();
   }
@@ -1107,20 +1202,19 @@ function activerServeur(nom){
 
 function changerServeur(){
   document.getElementById('screen-main').style.display='none';
-  document.getElementById('btn-ravit').classList.remove('show');
   document.getElementById('screen-start').style.display='flex';
   document.getElementById('inp-serveur').value=serveurActif;
   switchTab('commande',document.querySelector('.tab-btn'));
-  document.getElementById('btn-ravit').classList.remove('show');
 }
 
 // ══════════════════════════════════════════════════════
 //  ONGLETS
 // ══════════════════════════════════════════════════════
 function switchTab(id,btn){
-  if((id==='achats'||id==='params') && !adminOK){ demanderPin(()=>switchTab(id,btn)); return; }
-  if(id==='commande'||id==='journee') adminOK=false;   // on reverrouille en quittant l'espace gérant
-  document.getElementById('btn-ravit').classList.toggle('show', id==='commande'||id==='journee');
+  const niveau=id==='params'?2:id==='achats'?1:0;
+  if(role<niveau){ demanderPin(niveau,()=>switchTab(id,btn)); return; }
+  if(id==='achats'&&role<2) voirAchats('ravit');
+  if(!niveau) role=0;   // on reverrouille en quittant l'espace gérant
   document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById('tab-'+id).classList.add('active');
@@ -1340,9 +1434,9 @@ function buildTicket(cmd){
   return t;
 }
 
-function fallbackPrint(ticket){
+function fallbackPrint(ticket,copies){
   const html='<html><body style="font-family:monospace;font-size:12px;padding:8px;white-space:pre">'+
-    ticket+'\n\n'+ticket+'</body></html>';
+    esc(copies===1?ticket:ticket+'\n\n'+ticket)+'</body></html>';
   const w=window.open('','_blank','width=380,height=600');
   if(w){ w.document.write(html); w.document.close(); w.focus(); w.print(); setTimeout(()=>w.close(),800); }
 }
@@ -1351,29 +1445,285 @@ function fallbackPrint(ticket){
 //  DASHBOARD
 // ══════════════════════════════════════════════════════
 function rafraichirDashboard(){
-  const cmds=getCommandes();
+  const toutes=getCommandes(), cmds=toutes.filter(c=>!c.annulee);
   document.getElementById('stat-nb').textContent=cmds.length;
   document.getElementById('stat-total').textContent=fmtFC(cmds.reduce((s,c)=>s+c.total,0));
+
+  const etat=etatCloture();
+  document.getElementById('cloture-etat').innerHTML=
+    etat==='faite'?'<div class="avis">🌙 La journée est clôturée. S\'il y a encore une vente, refaites la clôture.</div>':
+    etat==='arefaire'?'<div class="avis">⚠️ Il y a eu du mouvement après la clôture : refaites-la.</div>':'';
+
+  const serv={};
+  cmds.forEach(c=>serv[c.serveur]=(serv[c.serveur]||0)+c.total);
+  const noms=Object.keys(serv).sort((a,b)=>serv[b]-serv[a]);
+  document.getElementById('serveurs-jour').innerHTML=noms.length?
+    '<div class="carte" style="gap:5px"><div class="hist-title">Ventes par serveur</div>'+noms.map(n=>ligneHtml(esc(n),fmtFC(serv[n])+' FC')).join('')+'</div>':'';
 
   renderStockDash();
 
   const list=document.getElementById('hist-list');
-  if(!cmds.length){
+  if(!toutes.length){
     list.innerHTML='<div class="empty-state">Aucune commande pour aujourd\'hui.</div>';
     return;
   }
   list.innerHTML='';
-  [...cmds].reverse().forEach(cmd=>{
-    const d=document.createElement('div'); d.className='hist-card';
-    const lignes=cmd.items.map(it=>esc(it.label)+' ×'+it.qte+' — '+fmtFC(it.sous_total)+' FC').join('\n');
+  [...toutes].reverse().forEach(cmd=>{
+    const d=document.createElement('div'); d.className='hist-card'+(cmd.annulee?' annulee':'');
+    const lignes=cmd.items.map(it=>esc(it.label)+' ×'+it.qte+' — '+fmtFC(it.sous_total)+' FC').join('<br>');
     d.innerHTML=`<div class="hist-top">
       <span class="hist-num">#${cmd.num} · ${esc(cmd.serveur)}</span>
       <span class="hist-total">${fmtFC(cmd.total)} FC</span>
     </div>
     <div class="hist-meta">${cmd.date} à ${cmd.heure}</div>
-    <div class="hist-lines">${lignes}</div>`;
+    <div class="hist-lines">${lignes}</div>
+    ${cmd.annulee?`<div class="hist-meta perte">Annulée à ${cmd.annulee.heure} (${esc(cmd.annulee.par)}) : ${esc(cmd.annulee.motif)}</div>`
+      :'<button class="btn-danger-sm" style="margin-top:8px">Annuler la commande</button>'}`;
+    const b=d.querySelector('button');
+    if(b) b.addEventListener('click',()=>ouvrirAnnulation(cmd.num));
     list.appendChild(d);
   });
+}
+
+// ══════════════════════════════════════════════════════
+//  ANNULATION D'UNE COMMANDE (jamais effacée, toujours tracée)
+// ══════════════════════════════════════════════════════
+const MOTIFS=['Erreur de saisie','Client parti','Boisson indisponible','Ticket d\'essai'];
+let annulNum=null;
+
+function ouvrirAnnulation(num){
+  annulNum=num;
+  const c=getCommandes().find(x=>x.num===num); if(!c||c.annulee) return;
+  document.getElementById('annul-titre').textContent='Annuler la commande #'+num+' ('+fmtFC(c.total)+' FC)';
+  document.getElementById('annul-motifs').innerHTML=MOTIFS.map(m=>`<button class="btn-2nd" style="margin-bottom:8px">${esc(m)}</button>`).join('');
+  document.querySelectorAll('#annul-motifs button').forEach((b,i)=>b.addEventListener('click',()=>choisirMotif(MOTIFS[i])));
+  document.getElementById('annul-autre').value='';
+  document.getElementById('modal-annul').classList.add('open');
+}
+function fermerAnnulation(){ document.getElementById('modal-annul').classList.remove('open'); }
+function choisirMotif(m){
+  m=String(m).trim();
+  if(!m){ showToast('Saisissez le motif'); return; }
+  const num=annulNum;
+  fermerAnnulation();
+  avecPin(1,(par)=>annulerCommandes([num],m,par));
+}
+
+function annulerCommandes(nums,motif,par){
+  const cmds=getCommandes(), stock=getStockCourant();
+  const heure=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const faites=cmds.filter(c=>nums.indexOf(c.num)>=0&&!c.annulee);
+  if(!faites.length) return;
+  faites.forEach(c=>{
+    c.annulee={motif,heure,par};
+    c.items.forEach(it=>{
+      const a=stock.articles[it.k||articleKey(it.id,it.taille)];
+      if(a) a.restant+=it.qte;
+    });
+  });
+  if(!lsSet(todayKey(),cmds)) return;
+  saveStockData(stock);
+  updateStockBadges();
+  rafraichirDashboard();
+  if(faites.length===1) imprimerTexte(buildTicketAnnulation(faites[0]),1);
+  showToast(faites.length>1?faites.length+' commandes annulées':'Commande #'+faites[0].num+' annulée');
+}
+
+// ── Mise en page 32 colonnes ──────────────────────────
+const LARG=32;
+function tCtr(s){ return ' '.repeat(Math.max(0,Math.floor((LARG-s.length)/2)))+s; }
+function tCol(g,d){ g=String(g); d=String(d); g=g.substring(0,Math.max(0,LARG-d.length-1)); return g+' '.repeat(LARG-g.length-d.length)+d; }
+function tTrait(){ return '-'.repeat(LARG); }
+function tNom(l,max){ return l.length<=max?l:l.substring(0,max); }
+
+function buildTicketAnnulation(c){
+  return [tCtr('*** ANNULATION ***'),tCtr('TERRASSE KAMO'),tTrait(),
+    tCol('Cmd #'+c.num,c.annulee.heure),tCol('Serveur:',c.serveur.substring(0,14)),
+    tCol('Montant:',fmtFC(c.total)+' FC'),'Motif: '+c.annulee.motif,'Par: '+c.annulee.par,tTrait(),'\n\n\n'].join('\n');
+}
+
+function imprimerTexte(t,copies){
+  if(!window.SunmiPrint){ fallbackPrint(t,copies); return; }
+  for(let i=0;i<copies;i++) setTimeout(()=>{ try{ window.SunmiPrint.printRaw(t); }catch(e){ showToast('Erreur impression',3000,'alert'); } }, i*700);
+}
+
+// ══════════════════════════════════════════════════════
+//  CLÔTURE DU SOIR
+// ══════════════════════════════════════════════════════
+function getClotures(){ return lsGet('kamo_clotures',[]); }
+function derniereCloture(jour){ const l=getClotures().filter(c=>c.jour===jour); return l.length?l[l.length-1]:null; }
+function jourLisible(j){ const p=j.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+
+// Change dès qu'une vente, une annulation ou une livraison s'ajoute : la clôture est alors à refaire
+function empreinteJour(){
+  const cmds=getCommandes(), st=getStockCourant();
+  return cmds.length+'/'+cmds.filter(c=>c.annulee).length+'/'+st.ravitaillements.length;
+}
+function etatCloture(){
+  const c=derniereCloture(todayDateStr());
+  return !c?'ouverte':c.empreinte===empreinteJour()?'faite':'arefaire';
+}
+
+function ouvrirCloture(){
+  if(panier.length){ showToast('Imprimez ou videz d\'abord la commande en cours',3000); return; }
+  avecPin(1,(par)=>{
+    clotureParQui=par;
+    const prec=getClotures().slice(-1)[0];
+    document.getElementById('clo-fond').value=prec?prec.fond:0;
+    document.getElementById('clo-sorties').value=0;
+    document.getElementById('clo-argent').value='';
+    document.getElementById('clo-rem').value='';
+    document.getElementById('clo-stock').innerHTML=getAllArticles().map(a=>`<div class="carte-tete" style="margin-bottom:8px">
+      <label class="nom" for="clo_${esc(a.key)}">${a.emoji} ${esc(a.label)}</label>
+      <input class="stock-inp" type="number" inputmode="numeric" min="0" id="clo_${esc(a.key)}" data-k="${esc(a.key)}"></div>`).join('');
+    const m=document.getElementById('modal-cloture'); m.classList.add('open');
+    m.querySelector('.modal-sheet').scrollTop=0;
+  });
+}
+let clotureParQui='';
+function fermerCloture(){ document.getElementById('modal-cloture').classList.remove('open'); }
+
+function lireEntier(id){ const v=document.getElementById(id).value; const n=Number(v); return v===''||isNaN(n)||n<0||Math.floor(n)!==n?null:n; }
+
+function validerCloture(){
+  const argent=lireEntier('clo-argent'), fond=lireEntier('clo-fond'), sorties=lireEntier('clo-sorties');
+  const rem=document.getElementById('clo-rem').value.trim();
+  if(argent===null){ showToast('Saisissez l\'argent compté dans la caisse',3000); document.getElementById('clo-argent').focus(); return; }
+  if(fond===null||sorties===null){ showToast('Fond de caisse ou dépenses : montant invalide',3000); return; }
+  if(sorties>0&&!rem){ showToast('Expliquez la dépense dans la remarque',3000); document.getElementById('clo-rem').focus(); return; }
+  const comptes={};
+  for(const a of getAllArticles()){
+    const n=lireEntier('clo_'+a.key);
+    if(n===null){ showToast('Comptez : '+a.label+' (0 s\'il n\'y en a plus)',3000); document.getElementById('clo_'+a.key).focus(); return; }
+    comptes[a.key]=n;
+  }
+  demanderConfirm('Clôturer la journée ?','Le comptage sera enregistré et imprimé pour le propriétaire. Il ne pourra plus être modifié.','Clôturer',
+    ()=>enregistrerCloture({argent,fond,sorties,rem,comptes}));
+}
+
+function enregistrerCloture(s){
+  const cmds=getCommandes(), ok=cmds.filter(c=>!c.annulee), stock=getStockCourant(), jour=todayDateStr(), now=new Date();
+  const ventes=ok.reduce((t,c)=>t+c.total,0);
+  const attendu=s.fond+ventes-s.sorties;
+  const serv={};
+  ok.forEach(c=>{ const x=serv[c.serveur]||(serv[c.serveur]={nom:c.serveur,nb:0,total:0}); x.nb++; x.total+=c.total; });
+  const lignes=[];
+  catalogue.forEach(b=>b.variantes.forEach(v=>{
+    const vendu=venduJour(v.k), compte=s.comptes[v.k], art=stock.articles[v.k];
+    // Théorique recalculé depuis le début du jour : une 2e clôture retrouve les mêmes manquants
+    const theo=art?art.initial-vendu:null;
+    lignes.push({k:v.k,label:nomComplet(b,v),vendu,theo,compte,ecart:theo===null?null:compte-theo,pv:v.fc});
+    if(art) art.restant=compte;
+    else stock.articles[v.k]={label:nomComplet(b,v),emoji:b.emoji,initial:compte+vendu,restant:compte};
+  }));
+  const manq=lignes.filter(l=>l.ecart<0);
+  const c={
+    id:now.getTime(), jour, n:getClotures().filter(x=>x.jour===jour).length+1, par:clotureParQui,
+    date:now.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'}),
+    heure:now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),
+    empreinte:empreinteJour(), nb:ok.length, premier:cmds.length?cmds[0].num:'', dernier:cmds.length?cmds[cmds.length-1].num:'',
+    ventes, fond:s.fond, sorties:s.sorties, remarque:s.rem, attendu, argent:s.argent, ecart:s.argent-attendu,
+    serveurs:Object.keys(serv).map(k=>serv[k]).sort((a,b)=>b.total-a.total),
+    annulees:cmds.filter(x=>x.annulee).map(x=>({num:x.num,total:x.total,motif:x.annulee.motif})),
+    livraisons:stock.ravitaillements.map(r=>({label:r.label,qte:r.qte,heure:r.heure})),
+    stock:lignes, manqQte:-manq.reduce((t,l)=>t+l.ecart,0), manqVal:-manq.reduce((t,l)=>t+l.ecart*l.pv,0)
+  };
+  const l=getClotures(); l.push(c);
+  if(!lsSet('kamo_clotures',l)) return;
+  saveStockData(stock);
+  fermerCloture();
+  updateStockBadges();
+  rafraichirDashboard();
+  imprimerTexte(buildTicketCloture(c),1);
+  showToast('🌙 Journée clôturée, ticket imprimé',3500);
+}
+
+function signe(n){ return (n>0?'+':'')+fmtFC(n); }
+
+function buildTicketCloture(c,copie){
+  const t=[tCtr('TERRASSE KAMO'),tCtr('CLOTURE DU '+jourLisible(c.jour))];
+  if(c.n>1) t.push(tCtr('*** CLOTURE No '+c.n+' ***'));
+  if(copie) t.push(tCtr('(copie)'));
+  t.push(tCol('Fait le '+c.date,c.heure),'Par: '+c.par,tTrait(),
+    tCol('Commandes',c.nb));
+  if(c.premier) t.push(tCol('Tickets','#'+c.premier+' a #'+c.dernier));
+  c.serveurs.forEach(s=>t.push(tCol(' '+s.nom+' ('+s.nb+')',fmtFC(s.total))));
+  t.push(tCol('VENTES',fmtFC(c.ventes)+' FC'),tTrait(),
+    tCol('Fond de caisse',fmtFC(c.fond)),tCol('+ Ventes',fmtFC(c.ventes)),tCol('- Depenses',fmtFC(c.sorties)),
+    tCol('Argent attendu',fmtFC(c.attendu)),tCol('Argent compte',fmtFC(c.argent)),
+    tCol(c.ecart<0?'MANQUE ARGENT':c.ecart>0?'ARGENT EN TROP':'CAISSE EXACTE',c.ecart?fmtFC(Math.abs(c.ecart))+' FC':'OK'),tTrait(),
+    tCol('BOUTEILLES','prevu compte ecart'));
+  c.stock.forEach(l=>{
+    const d=(l.theo===null?'?':String(l.theo)).padStart(5)+String(l.compte).padStart(7)+(l.ecart===null?'?':l.ecart?signe(l.ecart):'0').padStart(6);
+    if(l.label.length<=13) t.push(tCol(l.label,d)); else t.push(tNom(l.label,LARG),tCol('',d));
+  });
+  t.push(c.manqQte?tCol('MANQUE '+c.manqQte+' bouteilles',fmtFC(c.manqVal)+' FC'):'Aucune bouteille manquante');
+  if(c.livraisons.length){ t.push(tTrait(),'LIVRAISONS DU JOUR'); c.livraisons.forEach(l=>t.push(tCol(l.heure+' '+l.label,signe(l.qte)))); }
+  if(c.annulees.length){ t.push(tTrait(),'COMMANDES ANNULEES'); c.annulees.forEach(a=>t.push(tCol('#'+a.num,fmtFC(a.total)+' FC'),'  '+a.motif)); }
+  if(c.remarque) t.push(tTrait(),'Remarque: '+c.remarque);
+  t.push(tTrait(),'Signature gerant:','\n\n\n\n');
+  return t.join('\n');
+}
+
+// ── Vue propriétaire : toutes les clôtures du mois ────
+function clotureHtml(c,ancienne){
+  const ec=c.stock.filter(l=>l.ecart);
+  return `<div class="carte" style="gap:5px${ancienne?';opacity:.6':''}">
+    <div class="carte-tete"><span class="nom">${jourLisible(c.jour)}${c.n>1||ancienne?' · clôture n° '+c.n:''}</span><span class="petit">${esc(c.par)}, ${c.heure}</span></div>
+    ${ancienne?'<div class="petit">Remplacée par une clôture plus récente.</div>':''}
+    ${ligneHtml('Ventes ('+c.nb+' commandes)',fmtFC(c.ventes)+' FC')}
+    ${ligneHtml('Argent attendu',fmtFC(c.attendu)+' FC')}
+    ${ligneHtml('Argent compté',fmtFC(c.argent)+' FC')}
+    ${c.ecart?gainHtml(c.ecart<0?'Argent manquant':'Argent en trop',c.ecart):ligneHtml('Caisse','<span class="gain">exacte</span>')}
+    ${c.manqQte?`<div class="lig"><span>Bouteilles manquantes : ${c.manqQte}</span><b class="perte">${fmtFC(-c.manqVal)} FC</b></div>`:ligneHtml('Bouteilles manquantes','<span class="gain">aucune</span>')}
+    ${ec.length?`<div class="petit">${ec.map(l=>esc(l.label)+' : prévu '+l.theo+', compté '+l.compte+' ('+signe(l.ecart)+')').join('<br>')}</div>`:''}
+    ${c.serveurs.length?`<div class="petit">${c.serveurs.map(s=>esc(s.nom)+' : '+fmtFC(s.total)+' FC').join(' · ')}</div>`:''}
+    ${c.sorties?`<div class="petit">Dépenses : ${fmtFC(c.sorties)} FC</div>`:''}
+    ${c.annulees.length?`<div class="petit">Annulées : ${c.annulees.map(a=>'#'+a.num+' '+fmtFC(a.total)+' FC ('+esc(a.motif)+')').join(', ')}</div>`:''}
+    ${c.remarque?`<div class="petit">Remarque : ${esc(c.remarque)}</div>`:''}
+    <button class="btn-2nd" style="padding:9px;margin-top:4px" onclick="reimprimerCloture(${c.id})">🖨️ Réimprimer</button></div>`;
+}
+function reimprimerCloture(id){ const c=getClotures().find(x=>x.id===id); if(c) imprimerTexte(buildTicketCloture(c,true),1); }
+
+function navMoisHtml(){
+  const actuel=todayDateStr().slice(0,7);
+  if(!moisBilan) moisBilan=actuel;
+  const [a,m]=moisBilan.split('-').map(Number);
+  const nom=new Date(a,m-1,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  return `<div class="mois-nav">
+      <button class="btn-ico" aria-label="Mois précédent" onclick="changerMois(-1)">‹</button>
+      <span class="nom">${nom}</span>
+      <button class="btn-ico" aria-label="Mois suivant" onclick="changerMois(1)" ${moisBilan>=actuel?'disabled style="opacity:.3"':''}>›</button>
+    </div>`;
+}
+
+function renderClotures(){
+  let h=navMoisHtml();
+  const toutes=getClotures().filter(c=>c.jour.slice(0,7)===moisBilan), valides={};
+  toutes.forEach(c=>valides[c.jour]=c);
+  const v=Object.keys(valides).map(j=>valides[j]);
+  if(v.length) h+=`<div class="carte"><div class="stat-lbl" style="margin:0">Total du mois, ${v.length} jour${v.length>1?'s':''} clôturé${v.length>1?'s':''}</div>
+      ${gainHtml('Écart d\'argent',v.reduce((s,c)=>s+c.ecart,0))}
+      ${gainHtml('Bouteilles manquantes : '+v.reduce((s,c)=>s+c.manqQte,0),-v.reduce((s,c)=>s+c.manqVal,0))}
+      <div class="petit">Les bouteilles manquantes sont comptées au prix de vente.</div></div>`;
+  // Jours avec des ventes mais sans clôture : à montrer au propriétaire, pas à cacher
+  const jours={};
+  toutes.forEach(c=>jours[c.jour]=1);
+  lsKeys('kamo_cmds_'+moisBilan).forEach(k=>{ if(lsGet(k,[]).length) jours[k.slice(10)]=1; });
+  const auj=todayDateStr();
+  const liste=Object.keys(jours).sort().reverse();
+  h+=liste.map(j=>{
+    const cs=toutes.filter(c=>c.jour===j).reverse();
+    let x='';
+    if(!cs.length) x+=`<div class="avis"><b>${jourLisible(j)}</b> : ${j===auj?'journée en cours, pas encore clôturée.':'journée NON clôturée.'}</div>`;
+    else {
+      const cmds=lsGet('kamo_cmds_'+j,[]), st=j===auj?getStockCourant():lsGet(stockDateKey(j),{ravitaillements:[]});
+      const emp=cmds.length+'/'+cmds.filter(c=>c.annulee).length+'/'+st.ravitaillements.length;
+      if(emp!==cs[0].empreinte) x+=`<div class="avis"><b>${jourLisible(j)}</b> : il y a eu des ventes, annulations ou livraisons après la clôture.</div>`;
+    }
+    return x+cs.map((c,i)=>clotureHtml(c,i>0)).join('');
+  }).join('')||'<div class="empty-state">Aucune clôture ce mois-ci.</div>';
+  document.getElementById('vue-clotures').innerHTML=h;
 }
 
 // ══════════════════════════════════════════════════════
@@ -1538,6 +1888,7 @@ function apresChangementCatalogue(id){
 function sauvegarderPin(){
   const val=document.getElementById('inp-pin').value.trim();
   if(!/^\d{4}$/.test(val)){ showToast('Le PIN doit avoir exactement 4 chiffres'); return; }
+  if(val===getPinProprio()){ showToast('Il doit être différent du code propriétaire'); return; }
   lsSet('kamo_pin', val);
   showToast('🔒 PIN enregistré');
 }
@@ -1549,16 +1900,16 @@ function exporterCSV(){
   const cmds=getCommandes();
   if(!cmds.length){ showToast('Aucune commande à exporter'); return; }
 
-  let csv='Date,Heure,Commande,Serveur,Article,Taille,Quantite,Prix_Unitaire,Sous_Total\n';
+  let csv='Date,Heure,Commande,Serveur,Article,Taille,Quantite,Prix_Unitaire,Sous_Total,Annulee\n';
   cmds.forEach(cmd=>{
     cmd.items.forEach(it=>{
       csv+=[cmd.date,cmd.heure,'#'+cmd.num,cmd.serveur,
-        it.label,it.taille||'',it.qte,it.pu,it.sous_total
+        it.label,it.taille||'',it.qte,it.pu,it.sous_total,cmd.annulee?cmd.annulee.motif:''
       ].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')+'\n';
     });
   });
 
-  const nom='KAMO_'+new Date().toISOString().slice(0,10)+'.csv';
+  const nom='KAMO_'+todayDateStr()+'.csv';
   const blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
@@ -1571,13 +1922,9 @@ function exporterCSV(){
 //  RESET JOUR
 // ══════════════════════════════════════════════════════
 function reinitialiserJour(){
-  demanderConfirm('Effacer les ventes du jour ?',
-    'Toutes les commandes d\'aujourd\'hui seront effacées et ne compteront plus dans le bénéfice du mois.',
-    'Effacer',()=>{
-      lsSet(todayKey(),[]);
-      rafraichirDashboard();
-      showToast('🗑️ Données du jour effacées');
-    });
+  demanderConfirm('Annuler toutes les ventes du jour ?',
+    'Utile après des essais. Les commandes restent visibles, barrées, et les bouteilles reviennent dans le stock.',
+    'Tout annuler',()=>annulerCommandes(getCommandes().map(c=>c.num),'Annulation de toute la journée','Propriétaire'));
 }
 
 // ══════════════════════════════════════════════════════
