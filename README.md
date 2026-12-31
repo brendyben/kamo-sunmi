@@ -20,6 +20,7 @@ ou via le gestionnaire de fichiers Android (sideloading).
 ## Fonctionnalités
 
 - 9 boissons : Nkoy, Heineken (G/P), Beaufort, Mutzig (G/P), Turbo King, Tembo, Coca, Fanta, Sprite
+- Photo de la bouteille sur chaque touche (`assets/bouteilles`), icône pour les boissons sans photo
 - Double impression thermique 58 mm (×2 tickets automatiquement)
 - Nom du serveur au démarrage
 - Boissons modifiables, ajoutables et supprimables (Réglages, code propriétaire)
